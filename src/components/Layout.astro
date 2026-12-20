@@ -51,10 +51,10 @@ const schema = {
     <meta property="og:type" content="website" />
     <meta property="og:url" content={absolute(Astro.url.pathname)} />
     <meta property="og:image" content={absolute('/images/minsk/croissant-1560.webp')} />
-    <meta name="theme-color" content="#20150c" />
+    <meta name="theme-color" content="#100703" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
-  <body class:list={{ home }}>
+  <body id="top" class:list={{ home }}>
     <a class="skip" href="#main">
       К содержанию
     </a>
@@ -73,6 +73,9 @@ const schema = {
           </a>
           <a class="insta" aria-label="Instagram PAUL" href={c.instagram} target="_blank" rel="noopener">
             <Icon name="insta" />
+          </a>
+          <a class="find" href="/#visit" data-picker aria-label="Выбрать пекарню">
+            <Icon name="pin" />
           </a>
           <details class="mobile">
             <summary aria-label="Навигация">
@@ -109,10 +112,11 @@ const schema = {
           </a>
         </div>
         <div class="credit">
-          <span>
-            PAUL · {c.city} · <span data-label>{b.label}</span>
+          <span>© PAUL · {c.city}</span>
+          <span class="credits">
+            Фото из Яндекс Карт и @paul.belarus. Витрина первого экрана и сырники — иллюстрации.
           </span>
-          <span>Фото из Яндекс Карт и @paul.belarus. Разлом круассана — художественная анимация.</span>
+          <a href="#top">Наверх ↑</a>
         </div>
       </div>
     </footer>

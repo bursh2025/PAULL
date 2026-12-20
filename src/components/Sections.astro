@@ -1,147 +1,378 @@
 ---
-import { breakfastHours, breakfastPlaces, money } from '../site'
+import { breakfastAddresses, breakfastHours, money } from '../site'
 import { groups } from '../menu'
+import Icon from './Icon.astro'
 import Locations from './Locations.astro'
-const sets = groups.find((g) => g.id === 'breakfast')!.items.slice(1, 3)
+import Seal from './Seal.astro'
+import Wave from './Wave.astro'
+
+const [name, weight, price] = groups
+  .find((group) => group.id === 'breakfast')!
+  .items.find(([item]) => item === 'Сырники с ванильным соусом и ягодами')!
+const [dish, ...description] = name.split(' ')
 ---
 
-<section id="breakfast" class="morning">
-  <div class="split wrap">
-    <img
-      src="/images/minsk/morningTable-640.webp"
-      srcset="/images/minsk/morningTable-320.webp 320w, /images/minsk/morningTable-640.webp 640w"
-      sizes="(max-width:760px) 90vw,44vw"
-      width="640"
-      height="640"
-      alt="Эспрессо в чашке PAUL, тосты и тарталетка с голубикой"
-      loading="lazy"
-    />
+<section id="breakfast" class="morning" aria-labelledby="breakfast-title">
+  <Wave top />
+  <div class="wrap breakfast-layout">
     <div>
-      <div class="eyebrow">
-        <span></span>Le petit déjeuner
+      <div class="tagline" lang="fr">
+        Le petit déjeuner
       </div>
-      <h2>Завтраки в PAUL</h2>
+      <h2 id="breakfast-title">
+        Завтраки <em>в PAUL</em>
+      </h2>
+    </div>
+    <div class="dish">
+      <div class="layers" aria-hidden="true">
+        {['plate', 'raspberry', 'blueberry'].map((layer) => (
+          <img
+            class={layer}
+            src="/images/showcase/syrniki-840.webp"
+            srcset="/images/showcase/syrniki-480.webp 480w, /images/showcase/syrniki-840.webp 840w, /images/showcase/syrniki-1350.webp 1350w"
+            sizes="(max-width:760px) min(104vw, 560px), min(52vw, 940px)"
+            width="1350"
+            height="900"
+            alt=""
+            loading="lazy"
+          />
+        ))}
+      </div>
+    </div>
+    <div class="details">
+      <h3>
+        {dish} <span>{description.join(' ')}</span>
+      </h3>
+      <div class="offer">
+        {money(price)}
+        <span>{weight}</span>
+      </div>
       <p>
-        {breakfastPlaces}. {breakfastHours}.{' '}
+        <span class="sr">Завтраки подаём по двум адресам — </span>
+        {breakfastAddresses}
+        <br />
+        {breakfastHours}
         <a hidden data-breakfast-note data-picker class="textlink" href="#visit">
           Сменить пекарню
         </a>
       </p>
-      <dl>
-        {sets.map(([name, _, price, detail]) => (
-          <div>
-            <dt>
-              {name} <span>{money(price)}</span>
-            </dt>
-            <dd>{detail}</dd>
-          </div>
-        ))}
-      </dl>
       <a href="/menu/?section=breakfast" class="button cream">
-        Все завтраки
+        Все завтраки <Icon name="arrow" />
       </a>
     </div>
   </div>
+  <Wave />
 </section>
-<section class="split wrap story" id="story">
-  <div>
-    <div class="eyebrow">
-      <span></span>Depuis 1889
+
+<section class="wrap story" id="story" aria-labelledby="story-title">
+  <div class="bread">
+    <img
+      src="/images/minsk/baguettes-1080.webp"
+      srcset="/images/minsk/baguettes-520.webp 520w, /images/minsk/baguettes-1080.webp 1080w"
+      sizes="(max-width:760px) 78vw, 42vw"
+      width="1080"
+      height="1920"
+      alt="Багеты в плетёной корзине в пекарне PAUL"
+      loading="lazy"
+    />
+    <div class="stamp">
+      <Seal />
     </div>
-    <h2>Семейная пекарня</h2>
+  </div>
+  <div>
+    <div class="eyebrow" lang="fr">
+      Depuis 1889
+    </div>
+    <h2 id="story-title">
+      Семейное <em>дело</em>
+    </h2>
     <p>
-      В 1889 году в городке Круа на севере Франции супруги Майо открыли свою первую пекарню. За пять
-      поколений семейное дело выросло в сеть кафе PAUL.
-    </p>
-    <p>
-      В Минске к французским канеле и круассанам добавились местные вкусы. Попробуйте на завтрак сырники
-      с маком, а к обеду — луковый суп в хлебе.
+      В 1889 году супруги Майо открыли первую пекарню на севере Франции, в городке Круа. Сегодня в Минске
+      работают пять пекарен PAUL.
     </p>
   </div>
-  <img
-    src="/images/minsk/baguettes-1080.webp"
-    srcset="/images/minsk/baguettes-520.webp 520w, /images/minsk/baguettes-1080.webp 1080w"
-    sizes="(max-width:760px) 90vw,44vw"
-    width="1080"
-    height="1920"
-    alt="Багеты в плетёной корзине в пекарне PAUL"
-    loading="lazy"
-  />
 </section>
 <Locations />
+
+<script>
+  if (
+    'IntersectionObserver' in window &&
+    matchMedia('(prefers-reduced-motion: no-preference)').matches
+  ) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        observer.unobserve(target)
+        target.classList.add('arrive')
+      }
+    })
+    document.querySelectorAll('.morning .layers, .story .stamp').forEach((el) => observer.observe(el))
+  }
+</script>
+
 <style>
+  .morning {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    color: var(--ivory);
+    background: radial-gradient(ellipse 66% 80% at 73% 45%, #a43e2d, #681e1c 53%, #441310 86%, #38100e);
+    text-align: center;
+    padding-block: clamp(94px, 8vw, 158px);
+  }
+  .breakfast-layout {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    align-content: center;
+  }
+  .tagline {
+    justify-content: center;
+    letter-spacing: 0.195em;
+  }
+  .morning h2 {
+    font-size: clamp(44px, 6vw, 108px);
+    line-height: 0.96;
+    letter-spacing: -0.055em;
+    margin: 20px 0 28px;
+  }
+  .morning em {
+    white-space: nowrap;
+    color: var(--gold);
+  }
+  .dish {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+    position: relative;
+    isolation: isolate;
+    margin-inline: 0 -5%;
+  }
+  .dish::before,
+  .dish::after {
+    content: '';
+    position: absolute;
+    inset: 10% -16% 10% -3%;
+    border: 1px solid #ffe4a339;
+    border-radius: 100%;
+    transform: rotate(-12deg);
+    z-index: -1;
+  }
+  .dish::after {
+    inset: 15% -22% 15% -6%;
+    border-color: #ffe4a32b;
+    transform: rotate(-9deg);
+  }
+  .layers {
+    position: relative;
+    filter: drop-shadow(0 21px 19px #2102028f);
+  }
+  .layers img {
+    filter: none;
+  }
+  .raspberry,
+  .blueberry {
+    display: none;
+    position: absolute;
+    inset: 0;
+  }
+  .morning h3 {
+    font: italic 540 clamp(34px, 3.5vw, 62px)/1 var(--serif);
+    letter-spacing: -0.04em;
+  }
+  .morning h3 span {
+    display: block;
+    margin-top: 5px;
+    color: #ffe9cf;
+    font:
+      500 clamp(13px, 1.15vw, 20px)/1.65 'Manrope Variable',
+      sans-serif;
+    letter-spacing: 0.01em;
+  }
+  .offer,
+  .offer span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+  }
+  .offer {
+    font-size: clamp(14px, 1.2vw, 21px);
+    font-weight: 550;
+    line-height: 1.3;
+    margin-top: 9px;
+  }
+  .offer span {
+    color: #e8cda7;
+    font-size: 0.93em;
+  }
+  .offer span::before {
+    content: '';
+    background: var(--gold);
+    border-radius: 50%;
+    width: 3px;
+    height: 3px;
+  }
+  .morning p {
+    width: min(90%, 28em);
+    margin: clamp(22px, 2vw, 36px) auto 0;
+    padding-top: clamp(20px, 1.7vw, 32px);
+    border-top: 1px solid #f6e3c04f;
+    font-size: clamp(13px, 1.1vw, 19px);
+    letter-spacing: -0.015em;
+    line-height: 1.77;
+  }
+  .morning .textlink {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+  }
   .morning .textlink:hover {
     color: var(--gold);
   }
-  .split {
+  .morning .button {
+    min-width: max(208px, 14em);
+    justify-content: space-between;
+    margin-top: clamp(24px, 2vw, 36px);
+  }
+  .story {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6vw;
+    grid-template-columns: 1.15fr 1fr;
     align-items: center;
+    gap: 6vw;
     padding-block: var(--space);
   }
-  .morning {
-    background: #291e17;
-    color: var(--paper);
+  .bread {
+    position: relative;
   }
-  .split img {
-    height: 100%;
-    min-height: 360px;
-    max-height: 620px;
-    border-radius: 4px;
+  .bread img {
+    width: 90%;
+    aspect-ratio: 1.45;
+    object-position: center 45%;
   }
-  h2 {
-    font-size: clamp(42px, 4.7vw, 85px);
-    margin: 18px 0;
+  .stamp {
+    position: absolute;
+    top: 12%;
+    right: -2%;
+    width: 28%;
+    max-width: 180px;
+    transform: rotate(12deg);
+    background: var(--wine);
+    color: #ffe5bd;
+    padding: min(1.7%, 11px);
+    border-radius: 50%;
   }
-  p {
-    font-size: clamp(16px, 1.25vw, 23px);
-    line-height: 1.55;
-    max-width: 48ch;
+  .story h2 {
+    margin: clamp(13px, 1.4vw, 26px) 0;
+    font-weight: 550;
+    letter-spacing: -0.045em;
   }
-  dl {
-    margin-block: 28px;
+  .story em {
+    font-weight: 500;
+    color: var(--wine);
   }
-  dl div {
-    padding: 14px 0;
-    border-top: 1px solid #fff4dc44;
+  .story p {
+    font-size: clamp(15px, 1.25vw, 22px);
+    line-height: 1.57;
+    letter-spacing: -0.02em;
+    max-width: 39ch;
   }
-  dt {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  dt {
-    font: 500 clamp(28px, 2.25vw, 44px)/1.1 var(--serif);
-  }
-  dt span {
-    font:
-      600 16px 'Manrope Variable',
-      sans-serif;
-  }
-  dd {
-    margin: 8px 0 0;
-    color: #e5daca;
-    font-size: 15px;
-  }
-  .story .eyebrow {
-    color: #85572e;
-  }
-  .story p + p {
-    margin-top: 16px;
-  }
+
   @media (max-width: 760px) {
-    .split {
-      grid-template-columns: 1fr;
-      gap: 30px;
+    .morning {
+      padding-block: 66px 68px;
+      background: radial-gradient(
+        ellipse 90% 60% at 56% 41%,
+        #a43e2d,
+        #681e1c 53%,
+        #441310 86%,
+        #38100e
+      );
     }
-    .split img {
-      min-height: 0;
-      aspect-ratio: 1.5;
-      height: auto;
+    .breakfast-layout,
+    .story {
+      grid-template-columns: minmax(0, 1fr);
     }
-    h2 {
-      font-size: clamp(36px, 10.5vw, 58px);
+    .morning h2 {
+      font-size: min(14.36vw, 76px);
+      margin: 15px 0 3px;
+    }
+    .dish {
+      grid-area: auto;
+      width: min(104vw, 560px);
+      justify-self: center;
+      margin: 0 0 -3px;
+    }
+    .dish::before {
+      left: -16%;
+    }
+    .dish::after {
+      left: -22%;
+    }
+    .morning p {
+      width: min(100%, 28em);
+    }
+    .morning .button {
+      min-height: 53px;
+      padding-inline: 23px;
+    }
+    .story {
+      padding-block: 34px 45px;
+      gap: 26px;
+    }
+    .bread img {
+      width: 87%;
+      aspect-ratio: 1.245;
+    }
+    .stamp {
+      width: 29%;
+    }
+    .story h2 {
+      font-size: min(12vw, 66px);
+    }
+    .story p {
+      max-width: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Контуры проходят по прозрачным промежуткам вокруг двух ягод на общей фотографии. */
+    .arrive .plate {
+      clip-path: polygon(
+        22% 0,
+        100% 0,
+        100% 76%,
+        70% 76%,
+        61% 81.5%,
+        61% 100%,
+        0 100%,
+        0 31.25%,
+        15.6% 31.25%,
+        22% 25.5%
+      );
+      --start: translateY(6%) rotate(-3deg);
+    }
+    .arrive .raspberry {
+      display: block;
+      clip-path: polygon(0 0, 22% 0, 22% 25.5%, 15.6% 31.25%, 0 31.25%);
+      --start: translate(-4%, 16%) rotate(9deg);
+      transform-origin: 14% 21%;
+    }
+    .arrive .blueberry {
+      display: block;
+      clip-path: polygon(61% 81.5%, 70% 76%, 100% 76%, 100% 100%, 61% 100%);
+      --start: translate(3%, 14%) rotate(-12deg);
+      transform-origin: 70% 87%;
+    }
+    .stamp.arrive {
+      --start: rotate(-8deg);
+    }
+    .layers.arrive img,
+    .stamp.arrive {
+      animation: settle 0.95s var(--ease);
+    }
+    @keyframes settle {
+      from {
+        transform: var(--start);
+      }
     }
   }
 </style>

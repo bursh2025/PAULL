@@ -1,0 +1,298 @@
+---
+import Icon from './Icon.astro'
+import { groups } from '../menu'
+import { money } from '../site'
+import photos from '../dish-photos.json'
+
+const desserts = groups.find((group) => group.id === 'dessert')!.items
+const selection = [
+  'Наполеон',
+  'Эклер «Фисташка и малина»',
+  'Лимонная тарталетка с меренгой',
+  'Choko-Velvet',
+  'Тарталетка «Баноффи пай»',
+  'Эклер «Клубничный»',
+] as const
+---
+
+<section id="menu" class="picks" aria-labelledby="picks-title">
+  <div class="wrap">
+    <div class="eyebrow">Витрина PAUL</div>
+    <div class="heading">
+      <h2 id="picks-title">
+        К чаю <em>и кофе</em>
+      </h2>
+      <div class="arrows" hidden>
+        <button type="button" aria-controls="desserts" aria-label="Предыдущий десерт" disabled>
+          <Icon name="arrow" />
+        </button>
+        <button type="button" aria-controls="desserts" aria-label="Следующий десерт">
+          <Icon name="arrow" />
+        </button>
+      </div>
+    </div>
+    <div class="rail" id="desserts">
+      {selection.map((name) => {
+        const [, weight, price] = desserts.find(([title]) => title === name)!
+        const query = new URLSearchParams({ section: 'dessert', q: name })
+        const title = name.replace(' с меренгой', '')
+        return (
+          <a class="choice" href={'/menu/?' + query + '#dessert'}>
+            <div class="photo">
+              <img
+                src={'/images/dishes/large/' + photos[name].file}
+                width="1060"
+                height="795"
+                loading="lazy"
+                alt=""
+              />
+            </div>
+            <h3 class:list={{ long: title.length > 21 }}>{title}</h3>
+            <div class="amount">
+              {money(price)} <span>/ &nbsp;{weight}</span>
+            </div>
+          </a>
+        )
+      })}
+    </div>
+    <div class="bottom">
+      <div class="progress" hidden aria-hidden="true">
+        <span>01</span>
+        <i></i>
+        <span>0{selection.length}</span>
+      </div>
+      <span class="sr" role="status"></span>
+      <a class="textlink" href="/menu/">
+        Всё меню <Icon name="upRight" />
+      </a>
+    </div>
+  </div>
+</section>
+<script>
+  const picks = document.querySelector<HTMLElement>('.picks')!
+  const rail = picks.querySelector<HTMLElement>('.rail')!
+  const cards = rail.querySelectorAll<HTMLElement>('.choice')
+  const controls = picks.querySelector<HTMLElement>('.arrows')!
+  const [back, next] = controls.querySelectorAll('button')
+  const progress = picks.querySelector<HTMLElement>('.progress')!
+  const [current, total] = progress.querySelectorAll('span')
+  const announcement = picks.querySelector<HTMLElement>('[role=status]')!
+  const pad = (n: number) => String(n).padStart(2, '0')
+  let step = 0
+  let last = 0
+  let index = 0
+
+  function sync() {
+    // The final mobile card snaps to the right edge, so its step is shorter.
+    if (!step) return
+    const end = rail.scrollWidth - rail.clientWidth
+    index = rail.scrollLeft >= end - 1 ? last : Math.max(0, Math.round(rail.scrollLeft / step))
+    back.disabled = index === 0
+    next.disabled = index === last
+    const text = pad(index + 1)
+    if (current.textContent !== text) {
+      current.textContent = text
+      progress.style.setProperty('--index', String(index))
+      announcement.textContent = cards[index].querySelector('h3')!.textContent
+    }
+  }
+
+  function measure() {
+    step = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left
+    if (!step) return
+    last = Math.ceil((rail.scrollWidth - rail.clientWidth - 1) / step)
+    controls.hidden = progress.hidden = !last
+    total.textContent = pad(last + 1)
+    progress.style.setProperty('--steps', String(last + 1))
+    sync()
+  }
+  back.onclick = () => rail.scrollTo({ left: (index - 1) * step })
+  next.onclick = () => rail.scrollTo({ left: (index + 1) * step })
+  measure()
+  rail.addEventListener('scroll', sync, { passive: true })
+  new ResizeObserver(measure).observe(rail)
+</script>
+<style>
+  .picks {
+    padding-block: clamp(37px, 5vw, 88px);
+  }
+  .heading,
+  .bottom,
+  .arrows,
+  .progress,
+  .amount {
+    display: flex;
+    align-items: center;
+  }
+  .heading {
+    justify-content: space-between;
+    margin: 12px 0 clamp(25px, 2.4vw, 42px);
+  }
+  h2 em {
+    color: var(--wine);
+    font-weight: 500;
+  }
+  .arrows {
+    gap: 8px;
+    margin-right: -6px;
+  }
+  button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    transition:
+      color 0.25s,
+      opacity 0.25s;
+  }
+  button :global(svg) {
+    width: 34px;
+    height: 34px;
+  }
+  button:first-child :global(svg) {
+    transform: rotate(180deg);
+  }
+  button:hover {
+    color: var(--wine);
+  }
+  button:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .rail {
+    --gap: clamp(14px, 1.6vw, 30px);
+    --count: 4;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--count) - 1) * var(--gap)) / var(--count));
+    gap: var(--gap);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+  }
+  .picks:has(.arrows:not([hidden])) .rail {
+    scrollbar-width: none;
+  }
+  .choice {
+    scroll-snap-align: start;
+    container-type: inline-size;
+  }
+  .choice:focus-visible {
+    outline-offset: -3px;
+  }
+  .photo {
+    background: #e6d5bd;
+    overflow: hidden;
+  }
+  .photo img {
+    width: 100%;
+    aspect-ratio: 263 / 253;
+  }
+  .choice h3 {
+    padding: 0;
+    max-width: none;
+    margin: clamp(17px, 1.35vw, 24px) 0 7px;
+    font-weight: 600;
+    font-size: clamp(24px, 11.4cqi, 42px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .choice h3.long {
+    font-size: clamp(20px, 9.2cqi, 35px);
+    line-height: 1.24;
+  }
+  .amount {
+    color: var(--wine);
+    font-size: clamp(14px, 1.12vw, 18px);
+    font-weight: 700;
+    gap: 11px;
+  }
+  .amount span {
+    font-size: 0.93em;
+    color: #705e50;
+    font-weight: 550;
+  }
+  .bottom {
+    margin-top: clamp(14px, 1.6vw, 26px);
+  }
+  .progress {
+    gap: 10px;
+    font-size: clamp(11px, 0.95vw, 14px);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.05em;
+    color: var(--wine);
+  }
+  .progress i {
+    width: clamp(80px, 30vw, 200px);
+    height: 2px;
+    background: #d9c1a8;
+  }
+  .progress i::after {
+    content: '';
+    display: block;
+    height: 100%;
+    background: currentColor;
+    width: calc(100% / var(--steps));
+    transform: translateX(calc(100% * var(--index, 0)));
+    transition: transform 0.3s var(--ease);
+  }
+  .textlink {
+    margin-left: auto;
+    gap: 7px;
+    font-size: clamp(13px, 1.1vw, 17px);
+    font-weight: 700;
+    text-decoration-color: currentColor;
+  }
+  .textlink :global(svg) {
+    width: 1.15em;
+    height: 1.15em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rail {
+      scroll-behavior: smooth;
+    }
+    .photo img {
+      transition: transform 0.55s var(--ease);
+    }
+    .choice:hover img {
+      transform: scale(1.04);
+    }
+  }
+  @media (max-width: 1050px) {
+    .rail {
+      --count: 3;
+    }
+  }
+  @media (max-width: 760px) {
+    .rail {
+      --count: 2;
+    }
+    h2 {
+      font-size: clamp(36px, 12.82vw, 56px);
+    }
+    .arrows {
+      gap: 0;
+    }
+    button {
+      width: 44px;
+      height: 44px;
+    }
+    button :global(svg) {
+      width: 31px;
+      height: 31px;
+    }
+  }
+  @media (max-width: 560px) {
+    button:first-child:disabled {
+      visibility: hidden;
+    }
+    .rail {
+      grid-auto-columns: 76%;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+    }
+  }
+</style>

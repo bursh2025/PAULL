@@ -5,7 +5,9 @@ import Icon from './Icon.astro'
 
 <dialog id="picker" aria-labelledby="picker-title">
   <div class="picker-head">
-    <h2 id="picker-title">Выберите пекарню</h2>
+    <h2 id="picker-title">
+      Выберите <em>пекарню</em>
+    </h2>
     <button aria-label="Закрыть" autofocus>
       <Icon name="close" />
     </button>
@@ -15,7 +17,7 @@ import Icon from './Icon.astro'
       <img src={b.photo + '-200.webp'} alt="" width="90" height="70" fetchpriority="low" />
       <span>
         <strong>{b.label}</strong>
-        <span>{b.street.includes(b.label) ? b.landmark.split(' · ')[0] : b.street + ' · 1-й этаж'}</span>
+        <span>{b.street.includes(b.label) ? b.landmark.split(' · ')[0] : b.street + ' · 1‑й этаж'}</span>
         <span data-schedule={b.id}>
           {b.hours.map((h) => h.days + ' ' + h.open + '–' + h.close).join(' · ')}
         </span>
@@ -36,103 +38,115 @@ import Icon from './Icon.astro'
     color: var(--ink);
     background: var(--ivory);
     border: 0;
-    border-radius: 8px;
-    padding: 0 clamp(16px, 3vw, 36px) 16px;
-    width: min(580px, 95vw);
+    padding: 0 clamp(12px, 4vw, 36px) 12px;
+    width: min(590px, 95vw);
     max-width: none;
     max-height: 90dvh;
     overscroll-behavior: contain;
+    letter-spacing: -0.02em;
   }
   #picker::backdrop {
-    background: #100a07ab;
+    background: #100804ad;
     backdrop-filter: blur(5px);
   }
   .picker-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 24px 0 18px;
+    gap: 8px;
+    padding: clamp(16px, 4vw, 28px) 0;
     position: sticky;
     top: 0;
     z-index: 1;
     background: var(--ivory);
   }
   h2 {
-    font-size: clamp(28px, 6.6vw, 46px);
+    font-size: clamp(27px, 8.15vw, 47px);
+  }
+  em {
+    color: var(--wine);
+    font-weight: 500;
   }
   .picker-head button {
     display: grid;
     place-items: center;
     width: 44px;
     height: 44px;
+    flex-shrink: 0;
     border-radius: 50%;
     border: 1px solid var(--line);
+    color: var(--wine);
+  }
+  .picker-head button:hover {
+    border-color: currentColor;
   }
   .place {
     display: grid;
-    grid-template-columns: clamp(72px, 16vw, 96px) 1fr 24px;
+    grid-template-columns: clamp(56px, 17vw, 98px) minmax(0, 1fr) clamp(20px, 5vw, 24px);
     align-items: center;
-    gap: clamp(10px, 2.4vw, 20px);
+    gap: clamp(8px, 2.8vw, 20px);
     text-align: left;
     border-top: 1px solid var(--line);
     width: 100%;
-    padding: 14px 0;
-    scroll-margin-top: 94px;
-    font-size: clamp(12px, 2.6vw, 14px);
+    padding: clamp(12px, 3vw, 16px) 0;
+    scroll-margin-top: 105px;
+    font-size: clamp(12px, 2.8vw, 14px);
+    letter-spacing: inherit;
+    line-height: 1.5;
     color: #695141;
-    line-height: 1.55;
+    overflow-wrap: anywhere;
   }
   .place:hover strong,
   .place[aria-pressed='true'] strong {
-    color: #925523;
+    color: var(--wine);
   }
   .place span,
   strong {
     display: block;
   }
   .place img {
-    height: 76px;
-    border-radius: 3px;
+    height: clamp(62px, 16vw, 78px);
   }
   strong {
-    font-size: clamp(14px, 3.8vw, 18px);
+    font: 650 clamp(18px, 5.3vw, 27px) / 1 var(--serif);
+    letter-spacing: -0.035em;
     color: var(--ink);
-    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  [data-schedule] {
+    color: var(--ink);
+    font-weight: 600;
+    margin-top: 2px;
   }
   i {
     display: grid;
     place-items: center;
-    border: 1px solid var(--line);
+    border: 1px solid #735b485e;
     border-radius: 50%;
-    width: 24px;
-    height: 24px;
+    aspect-ratio: 1;
     color: transparent;
   }
   .place[aria-pressed='true'] i {
-    background: var(--ink);
+    background: var(--wine);
     color: var(--ivory);
   }
-  .place[aria-pressed='true'] i :global(svg) {
-    width: 17px;
+  .place i :global(svg) {
+    width: 74%;
+    height: auto;
   }
-  @media (max-width: 430px) {
-    #picker {
-      padding: 0 12px 10px;
-    }
+  @media (max-height: 600px) {
     .place {
-      grid-template-columns: 60px 1fr 20px;
-      gap: 8px;
-      padding: 12px 0;
+      padding-block: 8px;
     }
-    .place img {
-      height: 62px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #picker[open] {
+      animation: reveal 180ms ease-out;
     }
-    i {
-      width: 20px;
-      height: 20px;
-    }
-    .picker-head {
-      padding: 16px 0;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
     }
   }
 </style>

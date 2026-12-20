@@ -3,221 +3,313 @@ import { branches, defaultBranch as b } from '../site'
 import Icon from './Icon.astro'
 ---
 
-<section id="visit" class="wrap visit">
-  <div class="section-head">
-    <h2>Пекарни Минска</h2>
-    <a class="textlink" data-picker href="#addresses">
-      Сменить пекарню <Icon name="down" />
-    </a>
-  </div>
-  <div class="switch" aria-label="Выбор пекарни" role="group">
-    {branches.map((place) => (
-      <button data-branch={place.id}>{place.label}</button>
-    ))}
-  </div>
-  <div class="location">
-    <img
-      data-branch-photo
-      src={b.photo + '-1080.webp'}
-      srcset={b.photo + '-600.webp 600w, ' + b.photo + '-1080.webp 1080w'}
-      sizes="(max-width:760px) 90vw,44vw"
-      width="1080"
-      height="760"
-      alt={b.alt}
-      loading="lazy"
-    />
-    <div class="when">
-      <div class="eyebrow">
-        <span></span>Ваша пекарня
-      </div>
-      <h3 data-label>{b.label}</h3>
-      <p data-mall hidden data-street>
-        {b.street}
-      </p>
-      <p data-landmark>{b.landmark}</p>
-      <div data-hours>
-        {b.hours.map((d) => (
-          <div>
-            <span>{d.days}</span>
-            <span>
-              {d.open} – {d.close}
-            </span>
-          </div>
-        ))}
-      </div>
-      <a class="call" data-tel href={b.tel}>
-        <Icon name="phone" />
-        <span data-phone>{b.phone}</span>
-      </a>
-      <div class="actions">
-        <a data-route href={b.route} target="_blank" rel="noopener" class="button dark">
-          <Icon name="direction" />
-          Пеший маршрут
-        </a>
-        <a data-map href={b.map} target="_blank" rel="noopener" class="textlink">
-          Яндекс Карты <Icon name="upRight" />
-        </a>
-      </div>
+<section id="visit" class="visit" aria-labelledby="visit-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="visit-title">
+        Пекарни <em>Минска</em>
+      </h2>
+      <small aria-hidden="true">
+        <span data-branch-number>{String(branches.indexOf(b) + 1).padStart(2, '0')}</span> /{' '}
+        {String(branches.length).padStart(2, '0')}
+      </small>
     </div>
-  </div>
-  <div id="addresses">
-    {branches.map((place) => (
-      <article id={place.id}>
-        <h3>{place.label}</h3>
-        <p>
-          Минск, {place.street} · {place.landmark}
-        </p>
-        {place.hours.map((h) => (
-          <p>
-            {h.days} {h.open} – {h.close}
-          </p>
-        ))}
-        <a class="call" href={place.tel}>
-          {place.phone}
+    <div class="switch" aria-label="Выбор пекарни" role="group">
+      {branches.map((place) => (
+        <button data-branch={place.id}>{place.label}</button>
+      ))}
+    </div>
+    <div class="location">
+      <img
+        data-branch-photo
+        src={b.photo + '-1080.webp'}
+        srcset={b.photo + '-600.webp 600w, ' + b.photo + '-1080.webp 1080w'}
+        sizes="(max-width:760px) 90vw, (max-width:1860px) 44vw, 820px"
+        width="1080"
+        height="810"
+        alt={b.alt}
+        loading="lazy"
+      />
+      <div class="when">
+        <div class="eyebrow">Ваша пекарня</div>
+        <h3>
+          <button data-picker>
+            <span class="sr">Сменить пекарню. Текущий адрес — </span>
+            <span data-label>{b.label}</span>
+            <Icon name="down" />
+          </button>
+        </h3>
+        <a
+          class="address"
+          title="Открыть в Яндекс Картах"
+          data-map
+          href={b.map}
+          target="_blank"
+          rel="noopener"
+        >
+          <span>
+            <span class="sr">Открыть в Яндекс Картах. </span>
+            <span data-mall hidden data-street>
+              {b.street}
+            </span>
+            <span data-landmark>{b.landmark}</span>
+          </span>
+          <Icon name="upRight" />
         </a>
-        <div>
-          <a class="textlink" href={place.route}>
-            Пеший маршрут
-          </a>{' '}
-          ·{' '}
-          <a class="textlink" href={place.map}>
-            Яндекс Карты
+        <div data-hours>
+          {b.hours.map((d) => (
+            <div>
+              <span>{d.days}</span>
+              <span>
+                {d.open} – {d.close}
+              </span>
+            </div>
+          ))}
+        </div>
+        <div class="actions">
+          <a data-route href={b.route} target="_blank" rel="noopener" class="button dark">
+            <Icon name="direction" />
+            Как добраться
+          </a>
+          <a class="call" data-tel href={b.tel}>
+            <span data-phone>{b.phone}</span>
           </a>
         </div>
-      </article>
-    ))}
+      </div>
+    </div>
+    <div id="addresses">
+      {branches.map((place) => (
+        <article id={place.id}>
+          <h3>{place.label}</h3>
+          <p>
+            Минск, {place.street} · {place.landmark}
+          </p>
+          {place.hours.map((h) => (
+            <p>
+              {h.days} {h.open} – {h.close}
+            </p>
+          ))}
+          <a class="call" href={place.tel}>
+            {place.phone}
+          </a>
+          <div>
+            <a class="textlink" href={place.route}>
+              Пеший маршрут
+            </a>{' '}
+            ·{' '}
+            <a class="textlink" href={place.map}>
+              Яндекс Карты
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
   </div>
 </section>
 <style>
   .visit {
-    border-top: 1px solid var(--line);
+    background: #f0e5d4;
     padding-block: var(--space);
+    letter-spacing: -0.02em;
+  }
+  h2 em {
+    color: var(--wine);
+    font-weight: 500;
   }
   .switch,
   .location,
-  .section-head [data-picker],
+  small,
   :global(.has-branches) #addresses {
     display: none;
+  }
+  :global(.has-branches) small {
+    display: block;
+    font-size: clamp(12px, 1.1vw, 17px);
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    color: #594338;
+    white-space: nowrap;
   }
   :global(.has-branches) .switch {
     display: flex;
     border-bottom: 1px solid var(--line);
-    gap: clamp(20px, 3vw, 60px);
-    margin-bottom: 36px;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: clamp(32px, 3vw, 52px);
   }
   .switch button {
     min-height: 48px;
     color: #664f3f;
     font-size: clamp(13px, 1.15vw, 19px);
-    font-weight: 600;
+    font-weight: 650;
     border-bottom: 2px solid transparent;
     padding-bottom: 12px;
+    transition:
+      color 0.2s,
+      border-color 0.2s;
   }
   .switch button:hover,
   .switch button[aria-pressed='true'] {
-    color: var(--ink);
-    border-color: #935823;
-  }
-  .switch button[aria-pressed='true'] {
-    font-weight: 800;
+    color: var(--wine);
+    border-color: currentColor;
   }
   :global(.has-branches) .location {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     gap: 6vw;
   }
   img {
-    height: 100%;
-    min-height: 365px;
-    max-height: 490px;
-    border-radius: 4px;
+    height: clamp(330px, 31vw, 540px);
+    object-position: center 60%;
+    background: #e5d6c1;
   }
-  .eyebrow {
-    color: #85572e;
+  .when {
+    max-width: 580px;
   }
   h3 {
-    margin: 18px 0 12px;
-    font-size: clamp(33px, 3.55vw, 66px);
+    font-size: clamp(27px, 3.2vw, 56px);
     font-weight: 600;
     overflow-wrap: anywhere;
   }
-  p {
-    color: #624e3f;
-  }
-  [data-hours] {
-    margin: 24px 0 16px;
-    max-width: 420px;
-  }
-  [data-hours] :global(div) {
-    border-bottom: 1px solid var(--line);
+  h3 button {
     display: flex;
     justify-content: space-between;
-    padding: 10px 0;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    width: 100%;
+    margin-top: 16px;
+    text-align: left;
+    letter-spacing: inherit;
+    transition: color 0.2s;
   }
-  .call {
-    font-size: clamp(18px, 1.5vw, 25px);
+  h3 button :global(svg) {
+    width: clamp(23px, 2.3vw, 36px);
+    height: auto;
+    color: var(--wine);
   }
+  .address {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding-block: 4px;
+    color: #6b5243;
+    font-size: clamp(14px, 1.2vw, 18px);
+    line-height: 1.5;
+  }
+  [data-street] {
+    display: block;
+    font-weight: 650;
+  }
+  .address :global(svg) {
+    width: 1.1em;
+    height: auto;
+  }
+  .address:hover,
+  h3 button:hover,
   .call:hover {
-    color: #905b27;
+    color: var(--wine);
+  }
+  [data-hours] {
+    border-top: 1px solid var(--line);
+    margin-top: 14px;
+    padding-top: 20px;
+    font-size: clamp(15px, 1.15vw, 19px);
+    line-height: 1.8;
+    font-weight: 600;
+  }
+  [data-hours] :global(div) {
+    display: flex;
+    justify-content: space-between;
   }
   .actions {
-    margin-top: 22px;
-    gap: 10px 24px;
+    margin-top: 24px;
+    justify-content: space-between;
+    gap: 12px;
     flex-wrap: wrap;
   }
-  .textlink {
-    gap: 7px;
-  }
-  .textlink :global(svg) {
-    width: 16px;
+  .call {
+    font-size: clamp(15px, 1.3vw, 21px);
+    font-weight: 700;
+    white-space: nowrap;
   }
   article {
     padding: 18px 0;
     border-top: 1px solid var(--line);
   }
+  article p {
+    color: #624e3f;
+  }
   @media (max-width: 970px) {
-    :global(.has-branches) .switch {
+    :global(.has-branches) .switch,
+    .eyebrow {
       display: none;
     }
-    :global(.has-branches) .section-head [data-picker] {
-      display: flex;
-    }
-    .actions {
-      gap: 8px 14px;
+    h3 button {
+      margin-top: 0;
     }
     .button {
-      padding-inline: 16px;
+      font-size: 13px;
+      padding-inline: 15px;
+      gap: 8px;
     }
-    .textlink {
+    .button :global(svg) {
+      width: 17px;
+      height: 17px;
+    }
+    .call {
       font-size: 14px;
     }
   }
   @media (max-width: 760px) {
+    .visit {
+      padding-block: 42px 48px;
+    }
+    .section-head {
+      margin-bottom: 22px;
+      gap: 8px;
+    }
+    h2 {
+      font-size: clamp(32px, 11vw, 57px);
+    }
     :global(.has-branches) .location {
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-    .visit .section-head {
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .section-head [data-picker] {
-      font-size: 13px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
     }
     img {
-      min-height: 0;
-      aspect-ratio: 1.55;
+      aspect-ratio: 1.31;
       height: auto;
+      max-height: 400px;
     }
     .when {
-      min-width: 0;
+      max-width: none;
     }
     h3 {
-      font-size: clamp(27px, 8.4vw, 48px);
+      font-size: clamp(23px, 7.45vw, 42px);
+      font-weight: 650;
+    }
+    .address {
+      font-size: 13px;
+      padding: 0 0 14px;
+    }
+    [data-hours] {
+      margin-top: 0;
+      padding-top: 18px;
+      font-size: 14px;
     }
     .actions {
-      margin-top: 15px;
+      margin-top: 23px;
+    }
+  }
+  @media (max-width: 359px) {
+    .button {
+      padding-inline: 10px;
+      gap: 6px;
+    }
+    .call {
+      font-size: 13px;
     }
   }
 </style>

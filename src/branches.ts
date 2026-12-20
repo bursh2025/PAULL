@@ -10,6 +10,12 @@ const options = all<HTMLButtonElement>('[data-branch]')
 const photo = document.querySelector<HTMLImageElement>('[data-branch-photo]')
 const announcement = document.getElementById('branch-announcement')!
 
+photo?.addEventListener('load', () => {
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    photo.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' })
+  }
+})
+
 function today(b: Branch) {
   const weekend = ['Sat', 'Sun'].includes(day.format(new Date()))
   const h = (weekend && b.hours[1]) || b.hours[0]
@@ -32,6 +38,7 @@ function render(b: Branch) {
   selected = b
   for (const [selector, value] of Object.entries({
     '[data-label]': b.label,
+    '[data-branch-number]': String(branches.indexOf(b) + 1).padStart(2, '0'),
     '[data-phone]': b.phone,
     '[data-street]': b.street,
     '[data-landmark]': b.landmark,
@@ -60,7 +67,7 @@ function render(b: Branch) {
       }),
     ),
   )
-  if (photo) {
+  if (photo && photo.getAttribute('src') !== b.photo + '-1080.webp') {
     photo.alt = b.alt
     photo.srcset = b.photo + '-600.webp 600w, ' + b.photo + '-1080.webp 1080w'
     photo.src = b.photo + '-1080.webp'

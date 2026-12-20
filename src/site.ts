@@ -85,12 +85,11 @@ export const branches = [
 export type Branch = (typeof branches)[number]
 export const defaultBranch = branches[0]
 export const breakfastHours = 'В будни до 12:00, в выходные до 14:00'
-export const breakfastPlaces =
-  'Завтраки подаём по двум адресам — ' +
-  branches
-    .filter((b) => b.breakfast)
-    .map((b) => b.label.replace(', ', ', '))
-    .join(' и ')
+export const breakfastAddresses = branches
+  .filter((b) => b.breakfast)
+  .map((b) => b.label.replace(', ', ', '))
+  .join(' и ')
+export const breakfastPlaces = 'Завтраки подаём по двум адресам — ' + breakfastAddresses
 export const nav = [
   ['Меню', '/menu/'],
   ['Завтраки', '/#breakfast'],
