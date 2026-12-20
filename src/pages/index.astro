@@ -1,4 +1,5 @@
 ---
+import { sitePath, imageSet } from '../paths'
 import Layout from '../components/Layout.astro'
 import Icon from '../components/Icon.astro'
 import Wave from '../components/Wave.astro'
@@ -18,7 +19,7 @@ const showcase = [
 ].map(([file, name, title]) => {
   const section = groups.find((group) => group.items.some(([item]) => item === name))!
   const [, amount, price] = section.items.find(([item]) => item === name)!
-  const path = '/images/showcase/' + file + '-'
+  const path = '/images/showcase/' + file
   const widths = [480, 840, file === 'croissant' ? 1536 : 1350]
   return {
     file,
@@ -27,12 +28,12 @@ const showcase = [
     amount,
     price: money(price),
     url:
-      '/menu/?' +
+      sitePath('/menu/?') +
       new URLSearchParams({ section: section.id, q: name + ' ' + amount }) +
       '#' +
       section.id,
-    src: path + '840.webp',
-    srcset: widths.map((w) => path + w + '.webp ' + w + 'w').join(', '),
+    src: sitePath(path + '-840.webp'),
+    srcset: imageSet(path, widths),
   }
 })
 ---
@@ -53,7 +54,7 @@ const showcase = [
             <em>Парижа</em>
           </h1>
         </div>
-        <a class="button cream" href="/menu/">
+        <a class="button cream" href={sitePath('/menu/')}>
           Смотреть меню <Icon name="arrow" />
         </a>
       </div>

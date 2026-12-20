@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../paths'
 import Icon from './Icon.astro'
 import { groups } from '../menu'
 import { money } from '../site'
@@ -37,10 +38,10 @@ const selection = [
         const query = new URLSearchParams({ section: 'dessert', q: name })
         const title = name.replace(' с меренгой', '')
         return (
-          <a class="choice" href={'/menu/?' + query + '#dessert'}>
+          <a class="choice" href={sitePath('/menu/?') + query + '#dessert'}>
             <div class="photo">
               <img
-                src={'/images/dishes/large/' + photos[name].file}
+                src={sitePath('/images/dishes/large/') + photos[name].file}
                 width="1060"
                 height="795"
                 loading="lazy"
@@ -62,7 +63,7 @@ const selection = [
         <span>0{selection.length}</span>
       </div>
       <span class="sr" role="status"></span>
-      <a class="textlink" href="/menu/">
+      <a class="textlink" href={sitePath('/menu/')}>
         Всё меню <Icon name="upRight" />
       </a>
     </div>

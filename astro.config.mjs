@@ -1,6 +1,8 @@
 import { defineConfig } from 'astro/config'
+const site = new URL(process.env.SITE_URL || 'http://localhost:4321/')
 export default defineConfig({
-  site: process.env.SITE_URL || 'http://localhost:4321',
+  site: site.origin,
+  base: site.pathname,
   trailingSlash: 'always',
   devToolbar: { enabled: false },
 })

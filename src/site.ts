@@ -1,3 +1,5 @@
+import { sitePath } from './paths'
+
 export const cafe = {
   brand: 'PAUL',
   city: 'Минск',
@@ -80,7 +82,7 @@ export const branches = [
   map: 'https://yandex.by/maps/org/paul/' + b.org + '/',
   tel: 'tel:' + b.phone.replace(/[^+0-9]/g, ''),
   route: 'https://yandex.by/maps/157/minsk/?rtext=~' + b.lat + '%2C' + b.lon + '&rtt=pd',
-  photo: '/images/minsk/' + b.id,
+  photo: sitePath('/images/minsk/' + b.id),
 }))
 export type Branch = (typeof branches)[number]
 export const defaultBranch = branches[0]
@@ -91,9 +93,9 @@ export const breakfastAddresses = branches
   .join(' и ')
 export const breakfastPlaces = 'Завтраки подаём по двум адресам — ' + breakfastAddresses
 export const nav = [
-  ['Меню', '/menu/'],
-  ['Завтраки', '/#breakfast'],
-  ['О нас', '/#story'],
-  ['Пекарни', '/#visit'],
+  ['Меню', sitePath('/menu/')],
+  ['Завтраки', sitePath('/#breakfast')],
+  ['О нас', sitePath('/#story')],
+  ['Пекарни', sitePath('/#visit')],
 ]
 export const money = (price: number) => price.toFixed(2).replace('.', ',') + ' р.'

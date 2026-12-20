@@ -102,7 +102,7 @@ async function start() {
   if (motion.matches || network?.saveData || network?.effectiveType?.includes('2g')) return
   const id = request
   try {
-    image.src = '/images/baker.webp'
+    image.src = import.meta.env.BASE_URL + 'images/baker.webp'
     await image.decode()
     if (id !== request) return
     if (scrollY >= hero.offsetHeight) {

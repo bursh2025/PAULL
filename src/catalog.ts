@@ -60,7 +60,7 @@ function render() {
     : 'Попробуйте другое название или сбросьте поиск.'
 }
 function url() {
-  const u = new URL('/menu/', location.href)
+  const u = new URL(location.pathname, location.href)
   if (section !== 'all') u.searchParams.set('section', section)
   if (input.value) u.searchParams.set('q', input.value)
   return u

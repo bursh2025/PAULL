@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../../paths'
 import Layout from '../../components/Layout.astro'
 import DishPhoto from '../../components/DishPhoto.astro'
 import Icon from '../../components/Icon.astro'
@@ -59,7 +60,7 @@ const files = new Map(Object.entries(photos).map(([name, photo]) => [name, photo
       </div>
     </div>
     <div class="intro">
-      <a data-picker href="/#visit">
+      <a data-picker href={sitePath('/#visit')}>
         <Icon name="pin" />
         <span data-label>{b.label}</span>
         <Icon name="down" />
@@ -68,7 +69,7 @@ const files = new Map(Object.entries(photos).map(([name, photo]) => [name, photo
     </div>
     <div class="listing">
       <nav class="filters" aria-label="Разделы меню">
-        <a href="/menu/" data-filter="all">
+        <a href={sitePath('/menu/')} data-filter="all">
           Все разделы
         </a>
         {groups.map((g) => (
@@ -90,7 +91,7 @@ const files = new Map(Object.entries(photos).map(([name, photo]) => [name, photo
             {g.id === 'breakfast' && (
               <p class="note">
                 {breakfastPlaces}. {breakfastHours}.{' '}
-                <a hidden data-breakfast-note data-picker class="textlink" href="/#visit">
+                <a hidden data-breakfast-note data-picker class="textlink" href={sitePath('/#visit')}>
                   Сменить пекарню
                 </a>
               </p>
@@ -101,12 +102,12 @@ const files = new Map(Object.entries(photos).map(([name, photo]) => [name, photo
                   {files.has(name) && (
                     <a
                       class="dish-photo"
-                      href={'/images/dishes/large/' + files.get(name)}
+                      href={sitePath('/images/dishes/large/') + files.get(name)}
                       aria-haspopup="dialog"
                       aria-label={'Увеличить фото · ' + name}
                     >
                       <img
-                        src={'/images/dishes/' + files.get(name)}
+                        src={sitePath('/images/dishes/') + files.get(name)}
                         alt=""
                         width="200"
                         height="150"

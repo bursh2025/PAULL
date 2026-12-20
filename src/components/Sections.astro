@@ -1,4 +1,5 @@
 ---
+import { sitePath, imageSet } from '../paths'
 import { breakfastAddresses, breakfastHours, money } from '../site'
 import { groups } from '../menu'
 import Icon from './Icon.astro'
@@ -28,8 +29,8 @@ const [dish, ...description] = name.split(' ')
         {['plate', 'raspberry', 'blueberry'].map((layer) => (
           <img
             class={layer}
-            src="/images/showcase/syrniki-840.webp"
-            srcset="/images/showcase/syrniki-480.webp 480w, /images/showcase/syrniki-840.webp 840w, /images/showcase/syrniki-1350.webp 1350w"
+            src={sitePath('/images/showcase/syrniki-840.webp')}
+            srcset={imageSet('/images/showcase/syrniki', [480, 840, 1350])}
             sizes="(max-width:760px) min(104vw, 560px), min(52vw, 940px)"
             width="1350"
             height="900"
@@ -56,7 +57,7 @@ const [dish, ...description] = name.split(' ')
           Сменить пекарню
         </a>
       </p>
-      <a href="/menu/?section=breakfast" class="button cream">
+      <a href={sitePath('/menu/?section=breakfast')} class="button cream">
         Все завтраки <Icon name="arrow" />
       </a>
     </div>
@@ -67,8 +68,8 @@ const [dish, ...description] = name.split(' ')
 <section class="wrap story" id="story" aria-labelledby="story-title">
   <div class="bread">
     <img
-      src="/images/minsk/baguettes-1080.webp"
-      srcset="/images/minsk/baguettes-520.webp 520w, /images/minsk/baguettes-1080.webp 1080w"
+      src={sitePath('/images/minsk/baguettes-1080.webp')}
+      srcset={imageSet('/images/minsk/baguettes', [520, 1080])}
       sizes="(max-width:760px) 78vw, 42vw"
       width="1080"
       height="1920"
