@@ -1,0 +1,542 @@
+{
+  "Круассан с миндальным кремом": {
+    "file": "paul-42440522.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3528285/5b3b08d8207d4cab98712ebf6514344b/orig",
+    "title": "Круассан с миндальным кремом",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Мини-круассан": {
+    "file": "paul-42438842.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3529908/0afe3d5acef8317058c8730e14f27a30/orig",
+    "title": "Мини-Круассан",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Фисташковый круассан": {
+    "file": "paul-62100894.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3781088/84d27c75b1ba420580b47f822e40a76e/orig",
+    "title": "Фисташковый круассан",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Круассан с кремом «Дипломат» и вишней": {
+    "file": "paul-42440518.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3585205/d061627e1453185b0b44e8faa9924881/orig",
+    "title": "Круассан с кремом дипломат и вишней",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Круассан с кокосовым кремом": {
+    "file": "paul-42440608.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3581687/cb6cca64459749959409a85035405b0b/orig",
+    "title": "Круассан с кокосовым кремом",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Канеле": {
+    "file": "paul-683592900.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/1397595/f9dc58a0beca4ac79e5a284fe9350de4/orig",
+    "title": "Канеле",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Паштел-де-ната": {
+    "file": "paul-683594452.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/2353725/4cc26cec5934439a86ed831d89ab5306/orig",
+    "title": "Паштел-де-ната",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Французский завтрак": {
+    "file": "paul-1138306901.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20193126/76f6e28337eb4a9c97ff4dd67f3d71c9/orig",
+    "title": "Французский завтрак",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Завтрак «Интернациональ»": {
+    "file": "paul-42536942.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/14440961/7de5d744002648bea379b21f724a46e7/orig",
+    "title": "Завтрак Интернациональ",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Круассан с лососем и яйцом пашот": {
+    "file": "paul-122049697.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3593277/26893a890ea14b6fa2095e8061e72b81/orig",
+    "title": "Круассан с лососем и яйцом пашот",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Круассан со скрэмблом, ветчиной и сыром": {
+    "file": "paul-122049698.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3541746/c5ee8c46fdfb42ca91bb2da3297a44d9/orig",
+    "title": "Круассан со скрэмблом, ветчиной и сыром",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Глазунья": {
+    "file": "paul-41798799.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20012354/bf8b4b302d364fde9a347576d2fb1b47/orig",
+    "title": "Глазунья",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Скрэмбл с мортаделлой и овощами": {
+    "file": "paul-1138306902.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20780435/f377da154fae40749ac0d508cafe323b/orig",
+    "title": "Скрэмбл с мортаделлой и овощами",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Гречневая каша с грибами и яйцом пашот": {
+    "file": "paul-42268473.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3781088/cda1c6d2de8c4b18a3270f2dc52617b8/orig",
+    "title": "Гречневая каша с грибами и яйцом пашот",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Сырники с маком": {
+    "file": "paul-1138308457.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20808583/5e23bc6fb3774858af09db9e3c8b170f/orig",
+    "title": "Сырники с маком",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Лимонная тарталетка с меренгой": {
+    "file": "paul-51082252.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3749380/88f8862bb7b74922b92c6ed9c918ae61/orig",
+    "title": "Лимонная тарталетка с меренгой",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Тарталетка «Дели Лимон»": {
+    "file": "paul-50560887.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3709189/7015755dbb4c4bf0b776e497dc075b5d/orig",
+    "title": "Тарталетка Дели лимон",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Тарталетка «Баноффи пай»": {
+    "file": "paul-51081454.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3528150/1e56ec3c5c4f426b871a46aad3e395c8/orig",
+    "title": "Тарталетка Баноффи пай",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Тарталетка с шоколадным ганашем": {
+    "file": "paul-51081096.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3583740/45cd9f319b6747249e0b742145581ff4/orig",
+    "title": "Тарталетка с шоколадным ганашем",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Наполеон": {
+    "file": "paul-62100834.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3735503/7f875911dc0e49c58a1f07b1eb1e3688/orig",
+    "title": "Наполеон",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Хлебная корзина": {
+    "file": "paul-1139115021.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20637206/e1920680307d445eb16778fb10260c8f/orig",
+    "title": "Хлебная корзина",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Брускетта с креветкой": {
+    "file": "paul-1139115019.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/17768400/92f7ea98cd634c84ab2cdc6b14d9e027/orig",
+    "title": "Брускетта с креветкой",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Брускетта с печёными овощами": {
+    "file": "paul-1139115026.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/17763632/f6f8ebf7d3214eaf80a0079515a31bff/orig",
+    "title": "Брускетта с печеными овощами",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Паштет из куриной печени": {
+    "file": "paul-798997018.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/18014981/32d5ada0aead4e97b7c100843c12f0b7/orig",
+    "title": "Паштет из куриной печени",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Мидии в сливочно-чесночном соусе": {
+    "file": "paul-1139119026.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/17763632/84af4ec0c11f4a13aadca0e731084a02/orig",
+    "title": "Мидии в сливочно-чесночном соусе",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Крок-мадам": {
+    "file": "paul-122050262.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3525402/bb3bfba736014e07820c1a1ca585f6be/orig",
+    "title": "Крок-мадам",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Круассан с ветчиной и сыром": {
+    "file": "paul-122049695.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3528150/5160ead6e90c4abdb37baeb2c467c01c/orig",
+    "title": "Круассан с ветчиной и сыром",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Круассан с вялеными томатами": {
+    "file": "paul-122049699.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3507668/f7d49cc25e484f81bd660a41c0265cea/orig",
+    "title": "Круассан с вялеными томатами",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Круассан с лососем": {
+    "file": "paul-122049696.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3529908/f53a14cabbaf4d4ab0109040db0090c8/orig",
+    "title": "Круассан с лососем",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Клаб-сэндвич с курицей и беконом": {
+    "file": "paul-205253924.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3806023/a91b324c7f1b4f35b4a1895800d08498/orig",
+    "title": "Клаб-сэндвич с курицей и беконом",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Сэндвич с курицей": {
+    "file": "paul-122096135.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3806023/add92aa94fa44a7b9615d78f2dca9a5e/orig",
+    "title": "Сэндвич с курицей",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Сэндвич с пепперони": {
+    "file": "paul-326709000.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3512182/882501186c4d4fb9adb354f80724f9be/orig",
+    "title": "Сэндвич с пепперони",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Сэндвич с ветчиной и солёным огурцом": {
+    "file": "paul-326759099.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3420935/519d951ae2194b29a0cccbbbaf71d248/orig",
+    "title": "Сэндвич с ветчиной и соленым огурцом",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Сэндвич с лососем": {
+    "file": "paul-122096140.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3521394/39b6b4035f4b43f2973dfee5d81a1aa4/orig",
+    "title": "Сэндвич с лососем",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Чиабатта с ростбифом": {
+    "file": "paul-1138234396.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20012354/ff2b86a7c217450cb540974e13afc5bd/orig",
+    "title": "Чиабатта с ростбифом",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Чиабатта с мортаделлой": {
+    "file": "paul-1138234395.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/17768400/dcd471822a034ff1a6a959eaead2316c/orig",
+    "title": "Чиабатта с мортаделлой",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Салат с куриной печенью": {
+    "file": "paul-1138268686.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/18473941/1be3a5abd66944948638f33772618a58/orig",
+    "title": "Салат с куриной печенью",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Салат с тунцом и авокадо": {
+    "file": "paul-1138268677.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/17768400/f3617ebb0e8449e998d6478307df9686/orig",
+    "title": "Салат с тунцом и авокадо",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Салат с ростбифом": {
+    "file": "paul-1138268679.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/19855951/e157e0861401454d84d2a924b10d7a4f/orig",
+    "title": "Салат с ростбифом",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Греческий салат": {
+    "file": "paul-41903149.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3547279/59f0253c2b08481983a5c0fbabefa2a9/orig",
+    "title": "Греческий салат",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Цезарь с курицей": {
+    "file": "paul-41902898.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3547279/b2ca38a3c8764929a644d6745d80661d/orig",
+    "title": "Цезарь с курицей",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Цезарь с креветками": {
+    "file": "paul-1138268675.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20780435/1a81e8cdeecd4fd7af30516f540465b0/orig",
+    "title": "Цезарь с креветками",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Тёплый салат с индейкой": {
+    "file": "paul-608048436.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3569651/4fcdf765ea2a43dbba361eab9067f884/orig",
+    "title": "Теплый салат с индейкой",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Куриный суп с лапшой": {
+    "file": "paul-42277225.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3581687/9574a5e5937a4d55af77dbda31ed80e4/orig",
+    "title": "Куриный суп с лапшой",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Буйабес": {
+    "file": "paul-869033164.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/17780910/c0ef15b4ed93471ba333b95a1d59e3d7/orig",
+    "title": "Буйабес",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Крем-суп из батата": {
+    "file": "paul-869032990.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/16490708/910e0f55606e4239a5868e657c09b0f7/orig",
+    "title": "Крем-суп из батата",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Стейк из говядины": {
+    "file": "paul-1139214340.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20808583/200a05e8ffc44b988828f95c82eb0414/orig",
+    "title": "Стейк из говядины",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Стейк из лосося": {
+    "file": "paul-1139214339.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/17768400/6048966c138a499cb528c73c284e4a22/orig",
+    "title": "Стейк из лосося",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Филе дорадо с припущенными овощами": {
+    "file": "paul-1139214075.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20194341/34d830589b5f4d43bcf667f3a7b92a56/orig",
+    "title": "Филе дорадо с припущенными овощами",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Ризотто с грибами и трюфельным соусом": {
+    "file": "paul-1139213350.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20194341/de8d133dabd8447b888e6ba1be7e7e91/orig",
+    "title": "Ризотто с грибами и трюфельным соусом",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Ризотто с креветками": {
+    "file": "paul-1139213351.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20637206/7325951de4f5444091864ee02c79c063/orig",
+    "title": "Ризотто с креветками",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Тальятелле карбонара": {
+    "file": "paul-1139156050.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/17763632/52dc026a7ea246aea8c05235624ee9e3/orig",
+    "title": "Тальятелле карбонара",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Тальятелле с морепродуктами": {
+    "file": "paul-1139156051.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/17768400/8aa4770490c0481a96fa50e00c802f6e/orig",
+    "title": "Тальятелле с морепродуктами",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Картофельное пюре": {
+    "file": "paul-42534910.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3541746/4978d3f559f8e5a28bb52b659298d75b/orig",
+    "title": "Картофельное пюре",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Картофельные дольки": {
+    "file": "paul-42533508.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3506804/a626df6d36e5a123238ab13df142c419/orig",
+    "title": "Картофельные дольки",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Американо": {
+    "file": "paul-53076774.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3506707/79cac782acb24b01994a5637fe122a35/orig",
+    "title": "Американо",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Двойной американо": {
+    "file": "paul-53076775.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3534679/d6f9ff4fa4d1432ab743651b33cb313f/orig",
+    "title": "Двойной американо",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Капучино": {
+    "file": "paul-53076776.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3596693/100d4f8cf74e4ff084cfde83469f9400/orig",
+    "title": "Капучино",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Двойной капучино": {
+    "file": "paul-53076778.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/2796335/5ec447ec168d4a089b51dc12e48635e0/orig",
+    "title": "Двойной капучино",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Двойной латте макиато": {
+    "file": "paul-53078066.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3490335/0d54a3df879b42c3baac1b5109e96f0c/orig",
+    "title": "Двойной латте макиато",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Флэт уайт": {
+    "file": "paul-61394731.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3595156/f8c3022ea63c4969a07b5871764e8b81/orig",
+    "title": "Флэт уайт",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Круассан": {
+    "file": "paul-42440520.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3534679/676c974381b6af24c04bef39330598d3/orig",
+    "title": "Круассан большой",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Сэндвич с моцареллой и томатами": {
+    "file": "paul-122096134.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3337779/7e44ca087dfe4d15a05a000024509326/orig",
+    "title": "Сэндвич с томатами и моцареллой",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Овсяная каша с ягодами и миндалём": {
+    "file": "paul-1138308316.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/17735863/13156c1c2c044000a9231d0488100a09/orig",
+    "title": "Овсяная каша с ягодами и лепестками миндаля",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Роти с курицей, грибами и творожным сыром": {
+    "file": "paul-1138308313.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20808583/68c6d720c013425c95f3d04c47c62589/orig",
+    "title": "Роти с творожным сыром, курицей и грибами",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Сырники с ванильным соусом и ягодами": {
+    "file": "paul-1138308458.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20780435/1f3e7646aacd46c0bbef08b0bbab96ef/orig",
+    "title": "Сырники с ванильным соусом и свежими ягодами",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Сырники с вялеными томатами и песто": {
+    "file": "paul-1138308459.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20637206/bc02a72c9be640db953e70a948b851ed/orig",
+    "title": "Сырники с вялеными томатами",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Бриошь-сэндвич": {
+    "file": "paul-915454697.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20380622/1ea277d84d23448d8fd31030c11e77b5/orig",
+    "title": "Сэндвич с бриошью",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Омлет по-французски с маасдамом": {
+    "file": "paul-41801796.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20808583/f2e3146b05294ea99a1f75c366e78967/orig",
+    "title": "Французский омлет с сыром маасдам",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Яйцо пашот с лососем и соусом беарнез": {
+    "file": "paul-915453817.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/17778899/79022073e5d14cbab87d52f6067589b9/orig",
+    "title": "Яйца пашот с лососем и соусом беарнез",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Брускетта с пармой и персиком": {
+    "file": "paul-1139115020.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20194341/48100f24961f49179edc826b592e980c/orig",
+    "title": "Брускетта с персиком и пармой",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Улитки по-бургундски, 12 шт.": {
+    "file": "paul-1139115332.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/17763632/76b785c9ac9a402c9b7a1a70dab21d17/orig",
+    "title": "Улитки по-бургундски",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Тальятелле с говядиной и грибами": {
+    "file": "paul-1139156057.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/17768400/6425a985abd04b88b3985c550ef26e83/orig",
+    "title": "Тальятелле с говядиной и грибным дюкселем",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Индейка в сванской соли с овощным салатом": {
+    "file": "paul-346609037.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3439028/c9522769d78a42c19f87d57d63e3355c/orig",
+    "title": "Филе индейки в сванской соли",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Утка с морковным пюре": {
+    "file": "paul-1139214074.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20410873/3d7b1a5134d6483084516645805e2aed/orig",
+    "title": "Филе утки с морковным пюре",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Круассан с шоколадным кремом": {
+    "file": "paul-62100892.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3724421/4cb6ef1231e54cb9b5083987d37468d8/orig",
+    "title": "Шоколадный круассан",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Эклер «Ванильный»": {
+    "file": "paul-51086821.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3702558/a683d24d179b4d42bcaa781ae5e2c5db/orig",
+    "title": "Ванильный эклер",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Choko-Velvet": {
+    "file": "paul-205440986.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3770794/bf0120cc96f041479e14c1ec6266292d/orig",
+    "title": "Десерт шоко-вельвет",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Эклер «Клубничный»": {
+    "file": "paul-231547050.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/14667178/5d6cc3924ef24d1ea4f68848f5f890e1/orig",
+    "title": "Клубничный эклер",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Эклер «Шоколадный»": {
+    "file": "paul-51087245.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3528285/65b27d9bff884445bebbddd2b4fbce6c/orig",
+    "title": "Шоколадный эклер",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Эклер «Фисташка и малина»": {
+    "file": "paul-783087892.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/14440961/8012f6926ce34e6daff83850950a7d65/orig",
+    "title": "Эклер фисташка-малина",
+    "source": "https://yandex.by/maps/org/paul/106379170969/menu/"
+  },
+  "Французский сэндвич": {
+    "file": "paul-141430747.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3490335/4c9095b0c74046349127cc64a004952d/orig",
+    "title": "Французский сэндвич с ветчиной и сыром",
+    "source": "https://yandex.by/maps/org/paul/210637050046/menu/"
+  },
+  "Сэндвич с тунцом": {
+    "file": "paul-55180315.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3506804/5d19ec97f3a942389696610c25ef0f5c/orig",
+    "title": "Сэндвич с тунцом",
+    "source": "https://yandex.by/maps/org/paul/210637050046/menu/"
+  },
+  "Салат с уткой и персиком": {
+    "file": "paul-868998973.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/19850737/7561f1d0d5a94fa8881939e9a615d23b/orig",
+    "title": "Салат с уткой и персиком",
+    "source": "https://yandex.by/maps/org/paul/210637050046/menu/"
+  },
+  "Салат с цитрусами и креветками": {
+    "file": "paul-868998972.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/14659792/590025cce2ab4c5a9f5b7b7217dec4ff/orig",
+    "title": "Салат с цитрусами и креветками",
+    "source": "https://yandex.by/maps/org/paul/210637050046/menu/"
+  },
+  "Говядина по-бургундски с картофельным пюре": {
+    "file": "paul-1141335276.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/20814981/e29d5f74f6e940a9bf492f121e699db3/orig",
+    "title": "Говядина по-бургундски с картофельным пюре",
+    "source": "https://yandex.by/maps/org/paul/210637050046/menu/"
+  },
+  "Яблочно-лимонный шоссон": {
+    "file": "paul-1061960319.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/18753459/89571b371fd94f83a4523d31e6185186/orig",
+    "title": "Шоссон яблочно-лимонный",
+    "source": "https://yandex.by/maps/org/paul/210637050046/menu/"
+  },
+  "Двойной эспрессо": {
+    "file": "paul-55180461.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3507668/00c4c90685a54659826123381198fd59/orig",
+    "title": "Двойной эспрессо",
+    "source": "https://yandex.by/maps/org/paul/210637050046/menu/"
+  },
+  "Эспрессо": {
+    "file": "paul-55180460.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3735503/429cfbe699fa4d6e960bb296b8f7f2c7/orig",
+    "title": "Эспрессо",
+    "source": "https://yandex.by/maps/org/paul/210637050046/menu/"
+  },
+  "Эспрессо макиато": {
+    "file": "paul-55180462.webp",
+    "url": "https://avatars.mds.yandex.net/get-eda/3725642/7f502e95ad274073bf999f4e6072e49f/orig",
+    "title": "Эспрессо Макиато",
+    "source": "https://yandex.by/maps/org/paul/210637050046/menu/"
+  }
+}

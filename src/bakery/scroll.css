@@ -35,11 +35,10 @@
   z-index: 1;
 }
 .playing .scene img {
-  filter: blur(calc(var(--reveal) * 22px));
+  filter: var(--grade) blur(calc(var(--reveal) * 22px));
   scale: calc(1 + 0.18 * var(--reveal));
 }
-.playing .seal {
-  pointer-events: none;
+.playing .slides {
   opacity: calc(1 - var(--leave));
 }
 @media (min-width: 761px) {
@@ -65,48 +64,6 @@
   }
 }
 
-.steam {
-  display: none;
-}
-.playing .steam {
-  display: block;
-  position: absolute;
-  left: var(--cup-x);
-  top: var(--cup-y);
-  width: clamp(110px, 10vw, 170px);
-  translate: -50% -92%;
-  opacity: calc(0.72 - var(--reveal));
-  filter: blur(4px);
-  pointer-events: none;
-}
-.steam path {
-  opacity: 0;
-  animation: steam 3.8s ease-out both;
-  transform-origin: 50% 100%;
-}
-.steam path:nth-child(2) {
-  animation-delay: 0.45s;
-}
-.steam path:nth-child(3) {
-  animation-delay: 0.92s;
-}
-@keyframes steam {
-  0% {
-    opacity: 0;
-    transform: scale(0.7, 0.36);
-  }
-  30% {
-    opacity: 0.68;
-  }
-  73% {
-    opacity: 0.34;
-    transform: translate(5px, -12px) skewX(9deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-3px, -20px) skewX(-5deg) scale(1.13);
-  }
-}
 @media (min-width: 761px) {
   .playing .hero:before {
     content: '';
@@ -120,11 +77,6 @@
   }
   .playing .stage {
     z-index: 2;
-  }
-}
-@media (max-width: 760px) {
-  .playing .steam {
-    opacity: calc(0.38 - var(--reveal));
   }
 }
 

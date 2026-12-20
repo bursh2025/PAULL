@@ -1,0 +1,138 @@
+---
+import { branches } from '../site'
+import Icon from './Icon.astro'
+---
+
+<dialog id="picker" aria-labelledby="picker-title">
+  <div class="picker-head">
+    <h2 id="picker-title">Выберите пекарню</h2>
+    <button aria-label="Закрыть" autofocus>
+      <Icon name="close" />
+    </button>
+  </div>
+  {branches.map((b) => (
+    <button class="place" data-branch={b.id}>
+      <img src={b.photo + '-200.webp'} alt="" width="90" height="70" fetchpriority="low" />
+      <span>
+        <strong>{b.label}</strong>
+        <span>{b.street.includes(b.label) ? b.landmark.split(' · ')[0] : b.street + ' · 1-й этаж'}</span>
+        <span data-schedule={b.id}>
+          {b.hours.map((h) => h.days + ' ' + h.open + '–' + h.close).join(' · ')}
+        </span>
+      </span>
+      <i>
+        <Icon name="check" />
+      </i>
+    </button>
+  ))}
+</dialog>
+<span class="sr" id="branch-announcement" role="status"></span>
+<script src="../branches.ts"></script>
+<style>
+  :global(html:has(#picker[open])) {
+    overflow: hidden;
+  }
+  #picker {
+    color: var(--ink);
+    background: var(--ivory);
+    border: 0;
+    border-radius: 8px;
+    padding: 0 clamp(16px, 3vw, 36px) 16px;
+    width: min(580px, 95vw);
+    max-width: none;
+    max-height: 90dvh;
+    overscroll-behavior: contain;
+  }
+  #picker::backdrop {
+    background: #100a07ab;
+    backdrop-filter: blur(5px);
+  }
+  .picker-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0 18px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--ivory);
+  }
+  h2 {
+    font-size: clamp(28px, 6.6vw, 46px);
+  }
+  .picker-head button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+  }
+  .place {
+    display: grid;
+    grid-template-columns: clamp(72px, 16vw, 96px) 1fr 24px;
+    align-items: center;
+    gap: clamp(10px, 2.4vw, 20px);
+    text-align: left;
+    border-top: 1px solid var(--line);
+    width: 100%;
+    padding: 14px 0;
+    scroll-margin-top: 94px;
+    font-size: clamp(12px, 2.6vw, 14px);
+    color: #695141;
+    line-height: 1.55;
+  }
+  .place:hover strong,
+  .place[aria-pressed='true'] strong {
+    color: #925523;
+  }
+  .place span,
+  strong {
+    display: block;
+  }
+  .place img {
+    height: 76px;
+    border-radius: 3px;
+  }
+  strong {
+    font-size: clamp(14px, 3.8vw, 18px);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  i {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    color: transparent;
+  }
+  .place[aria-pressed='true'] i {
+    background: var(--ink);
+    color: var(--ivory);
+  }
+  .place[aria-pressed='true'] i :global(svg) {
+    width: 17px;
+  }
+  @media (max-width: 430px) {
+    #picker {
+      padding: 0 12px 10px;
+    }
+    .place {
+      grid-template-columns: 60px 1fr 20px;
+      gap: 8px;
+      padding: 12px 0;
+    }
+    .place img {
+      height: 62px;
+    }
+    i {
+      width: 20px;
+      height: 20px;
+    }
+    .picker-head {
+      padding: 16px 0;
+    }
+  }
+</style>

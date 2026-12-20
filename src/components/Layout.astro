@@ -3,9 +3,10 @@ import '@fontsource-variable/manrope'
 import '@fontsource-variable/cormorant-garamond'
 import '@fontsource-variable/cormorant-garamond/wght-italic.css'
 import '../style.css'
+import BranchPicker from './BranchPicker.astro'
 import Logo from './Logo.astro'
 import Icon from './Icon.astro'
-import { cafe as c, tel, nav } from '../site'
+import { cafe as c, branches, defaultBranch as b, nav } from '../site'
 interface Props {
   title: string
   description: string
@@ -15,22 +16,24 @@ const { title, description, home = false } = Astro.props
 const absolute = (path: string) => new URL(path, Astro.site).href
 const schema = {
   '@context': 'https://schema.org',
-  '@type': ['Bakery', 'CafeOrCoffeeShop'],
-  name: c.brand,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: c.street,
-    addressLocality: c.city,
-    addressCountry: 'BY',
-  },
-  telephone: tel.slice(4),
-  url: absolute('/'),
-  geo: { '@type': 'GeoCoordinates', latitude: c.lat, longitude: c.lon },
-  hasMap: c.map,
-  sameAs: [c.instagram],
-  hasMenu: absolute('/menu/'),
-  servesCuisine: 'Французская',
-  openingHours: c.hours.map((d) => d.schema + ' ' + d.open + '-' + d.close),
+  '@graph': branches.map((b) => ({
+    '@type': ['Bakery', 'CafeOrCoffeeShop'],
+    '@id': absolute('/#' + b.id),
+    name: c.brand + ' · ' + b.label,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: b.street,
+      addressLocality: c.city,
+      addressCountry: 'BY',
+    },
+    telephone: b.tel.slice(4),
+    url: absolute('/#visit'),
+    geo: { '@type': 'GeoCoordinates', latitude: b.lat, longitude: b.lon },
+    hasMap: b.map,
+    sameAs: [c.instagram],
+    servesCuisine: 'Французская',
+    openingHours: b.hours.map((d) => d.schema + ' ' + d.open + '-' + d.close),
+  })),
 }
 ---
 
@@ -47,7 +50,7 @@ const schema = {
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={absolute(Astro.url.pathname)} />
-    <meta property="og:image" content={absolute('/images/cover.jpg')} />
+    <meta property="og:image" content={absolute('/images/minsk/croissant-1560.webp')} />
     <meta name="theme-color" content="#20150c" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
@@ -64,9 +67,9 @@ const schema = {
           ))}
         </nav>
         <div class="tools">
-          <a class="call" href={tel} aria-label={'Позвонить ' + c.phone}>
+          <a class="call" data-tel href={b.tel} aria-label={'Позвонить ' + b.phone}>
             <Icon name="phone" />
-            <span>{c.phone}</span>
+            <span data-phone>{b.phone}</span>
           </a>
           <a class="insta" aria-label="Instagram PAUL" href={c.instagram} target="_blank" rel="noopener">
             <Icon name="insta" />
@@ -80,7 +83,9 @@ const schema = {
               {nav.map(([title, url]) => (
                 <a href={url}>{title}</a>
               ))}
-              <a href={tel}>{c.phone}</a>
+              <a data-tel href={b.tel}>
+                <span data-phone>{b.phone}</span>
+              </a>
             </nav>
           </details>
         </div>
@@ -89,6 +94,7 @@ const schema = {
     <main id="main">
       <slot />
     </main>
+    <BranchPicker />
     <footer>
       <div class="wrap">
         <div class="bar">
@@ -104,9 +110,9 @@ const schema = {
         </div>
         <div class="credit">
           <span>
-            PAUL · {c.city} · {c.street}
+            PAUL · {c.city} · <span data-label>{b.label}</span>
           </span>
-          <span>Демо сайта. Изображения созданы с помощью ИИ, подача может отличаться.</span>
+          <span>Фото из Яндекс Карт и @paul.belarus. Разлом круассана — художественная анимация.</span>
         </div>
       </div>
     </footer>

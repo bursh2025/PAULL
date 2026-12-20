@@ -8,8 +8,7 @@ const canvas = get<HTMLCanvasElement>('.pastry')
 const actions = get('.headline .actions')
 const quick = get('.quick')
 const text = get('.headline p')
-const scene = get('.scene')
-const photo = get('.scene img')
+const slides = get('.slides')
 const bar = get('header .bar')
 const motion = matchMedia('(prefers-reduced-motion: reduce), (max-height: 480px), print')
 const network = (
@@ -42,6 +41,7 @@ function paint() {
   const stage = hero.style
   stage.setProperty('--reveal', String(show))
   stage.setProperty('--leave', String(detail))
+  slides.inert = detail > 0.1
   stage.setProperty('--scrim', String(smooth(0.01, 0.16, p) * (1 - 0.68 * smooth(0.26, 0.41, p))))
   stage.setProperty('--rise', -detail * height * 0.22 + 'px')
   stage.setProperty('--shift', across * smooth(0, 0.19, p) + 'px')
@@ -67,11 +67,6 @@ function resize() {
     canvas.width = Math.round(width * ratio)
     canvas.height = Math.round(height * ratio)
   }
-  // Position a short wisp over the cup after object-fit cropping.
-  const cover = Math.max(width / 1881, scene.offsetHeight / 836)
-  const anchor = parseFloat(getComputedStyle(photo).objectPosition) / 100
-  hero.style.setProperty('--cup-x', (width - 1881 * cover) * anchor + 1642 * cover + 'px')
-  hero.style.setProperty('--cup-y', (scene.offsetHeight - 836 * cover) * 0.5 + 138 * cover + 'px')
   const stage = get('.stage')
   across = phone ? 0 : stage.clientWidth - quick.offsetWidth
   down = phone ? 0 : height - actions.offsetTop - actions.offsetHeight - (width < 1020 ? 78 : 28)
@@ -96,6 +91,7 @@ function stop() {
   active = false
   request++
   root.classList.remove('playing')
+  slides.inert = false
   cancelAnimationFrame(frame)
   frame = 0
   baker?.destroy()
@@ -135,6 +131,7 @@ const observer = new ResizeObserver(resize)
 observer.observe(hero)
 observer.observe(bar)
 observer.observe(text)
+observer.observe(quick)
 document.fonts.ready.then(resize)
 window.addEventListener('resize', resize)
 window.addEventListener('scroll', queue, { passive: true })

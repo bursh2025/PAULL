@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test:browser": "node tests/browser.mjs"
+    "test:browser": "node tests/browser.mjs && node tests/branches.mjs",
+    "test:bakery": "node tests/bakery.mjs"
   },
   "dependencies": {
     "@fontsource-variable/cormorant-garamond": "5.3.1",

@@ -1,0 +1,223 @@
+---
+import { branches, defaultBranch as b } from '../site'
+import Icon from './Icon.astro'
+---
+
+<section id="visit" class="wrap visit">
+  <div class="section-head">
+    <h2>Пекарни Минска</h2>
+    <a class="textlink" data-picker href="#addresses">
+      Сменить пекарню <Icon name="down" />
+    </a>
+  </div>
+  <div class="switch" aria-label="Выбор пекарни" role="group">
+    {branches.map((place) => (
+      <button data-branch={place.id}>{place.label}</button>
+    ))}
+  </div>
+  <div class="location">
+    <img
+      data-branch-photo
+      src={b.photo + '-1080.webp'}
+      srcset={b.photo + '-600.webp 600w, ' + b.photo + '-1080.webp 1080w'}
+      sizes="(max-width:760px) 90vw,44vw"
+      width="1080"
+      height="760"
+      alt={b.alt}
+      loading="lazy"
+    />
+    <div class="when">
+      <div class="eyebrow">
+        <span></span>Ваша пекарня
+      </div>
+      <h3 data-label>{b.label}</h3>
+      <p data-mall hidden data-street>
+        {b.street}
+      </p>
+      <p data-landmark>{b.landmark}</p>
+      <div data-hours>
+        {b.hours.map((d) => (
+          <div>
+            <span>{d.days}</span>
+            <span>
+              {d.open} – {d.close}
+            </span>
+          </div>
+        ))}
+      </div>
+      <a class="call" data-tel href={b.tel}>
+        <Icon name="phone" />
+        <span data-phone>{b.phone}</span>
+      </a>
+      <div class="actions">
+        <a data-route href={b.route} target="_blank" rel="noopener" class="button dark">
+          <Icon name="direction" />
+          Пеший маршрут
+        </a>
+        <a data-map href={b.map} target="_blank" rel="noopener" class="textlink">
+          Яндекс Карты <Icon name="upRight" />
+        </a>
+      </div>
+    </div>
+  </div>
+  <div id="addresses">
+    {branches.map((place) => (
+      <article id={place.id}>
+        <h3>{place.label}</h3>
+        <p>
+          Минск, {place.street} · {place.landmark}
+        </p>
+        {place.hours.map((h) => (
+          <p>
+            {h.days} {h.open} – {h.close}
+          </p>
+        ))}
+        <a class="call" href={place.tel}>
+          {place.phone}
+        </a>
+        <div>
+          <a class="textlink" href={place.route}>
+            Пеший маршрут
+          </a>{' '}
+          ·{' '}
+          <a class="textlink" href={place.map}>
+            Яндекс Карты
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+  .visit {
+    border-top: 1px solid var(--line);
+    padding-block: var(--space);
+  }
+  .switch,
+  .location,
+  .section-head [data-picker],
+  :global(.has-branches) #addresses {
+    display: none;
+  }
+  :global(.has-branches) .switch {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+    gap: clamp(20px, 3vw, 60px);
+    margin-bottom: 36px;
+  }
+  .switch button {
+    min-height: 48px;
+    color: #664f3f;
+    font-size: clamp(13px, 1.15vw, 19px);
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 12px;
+  }
+  .switch button:hover,
+  .switch button[aria-pressed='true'] {
+    color: var(--ink);
+    border-color: #935823;
+  }
+  .switch button[aria-pressed='true'] {
+    font-weight: 800;
+  }
+  :global(.has-branches) .location {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 6vw;
+  }
+  img {
+    height: 100%;
+    min-height: 365px;
+    max-height: 490px;
+    border-radius: 4px;
+  }
+  .eyebrow {
+    color: #85572e;
+  }
+  h3 {
+    margin: 18px 0 12px;
+    font-size: clamp(33px, 3.55vw, 66px);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  p {
+    color: #624e3f;
+  }
+  [data-hours] {
+    margin: 24px 0 16px;
+    max-width: 420px;
+  }
+  [data-hours] :global(div) {
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+  }
+  .call {
+    font-size: clamp(18px, 1.5vw, 25px);
+  }
+  .call:hover {
+    color: #905b27;
+  }
+  .actions {
+    margin-top: 22px;
+    gap: 10px 24px;
+    flex-wrap: wrap;
+  }
+  .textlink {
+    gap: 7px;
+  }
+  .textlink :global(svg) {
+    width: 16px;
+  }
+  article {
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 970px) {
+    :global(.has-branches) .switch {
+      display: none;
+    }
+    :global(.has-branches) .section-head [data-picker] {
+      display: flex;
+    }
+    .actions {
+      gap: 8px 14px;
+    }
+    .button {
+      padding-inline: 16px;
+    }
+    .textlink {
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 760px) {
+    :global(.has-branches) .location {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .visit .section-head {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .section-head [data-picker] {
+      font-size: 13px;
+    }
+    img {
+      min-height: 0;
+      aspect-ratio: 1.55;
+      height: auto;
+    }
+    .when {
+      min-width: 0;
+    }
+    h3 {
+      font-size: clamp(27px, 8.4vw, 48px);
+    }
+    .actions {
+      margin-top: 15px;
+    }
+  }
+</style>

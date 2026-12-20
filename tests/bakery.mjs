@@ -62,6 +62,9 @@ for (const engine of [chromium, webkit, firefox]) {
       await p.locator('.timebox').waitFor()
       await p.keyboard.press('Escape')
       await p.locator('.hero .outline').click()
+      await p.locator('#picker').waitFor()
+      await p.keyboard.press('Escape')
+      await p.locator('.quick a').click()
       await p.waitForURL('**/#visit')
       await p.waitForFunction(
         () => document.querySelector('#visit').getBoundingClientRect().top < innerHeight,

@@ -1,47 +1,49 @@
 ---
 import Layout from '../components/Layout.astro'
 import Icon from '../components/Icon.astro'
-import Seal from '../components/Seal.astro'
+import '../hero.css'
 import Sections from '../components/Sections.astro'
-import { cafe as c, money } from '../site'
+import { defaultBranch as b, money } from '../site'
 import { groups } from '../menu'
-const photos = ['almond', 'breakfast', 'lemon', 'bread']
+
+const covers = [
+  ['croissant', 'Слоёный круассан на фарфоровой тарелке PAUL'],
+  ['viennoiserie', 'Круассаны и булочки с шоколадом к утреннему кофе'],
+  ['tartes', 'Витрина с ягодными и лимонными тарталетками'],
+]
+const picks = [
+  ['pastry', 'Круассан с миндальным кремом', 'almond'],
+  ['breakfast', 'Сырники с ванильным соусом и ягодами', 'syrniki'],
+  ['dessert', 'Лимонная тарталетка с меренгой', 'lemon'],
+  ['coffee', 'Капучино', 'latte'],
+]
 ---
 
 <Layout
   home
-  title={'PAUL — французская пекарня в Минске | ' + c.street}
-  description={
-    'Меню и цены PAUL на Интернациональной в Минске. Круассаны, завтраки, десерты и кофе. Часы работы и маршрут до пекарни.'
-  }
+  title="PAUL — французские пекарни в Минске | Меню и адреса"
+  description="Пять пекарен PAUL в Минске. Выберите кафе, посмотрите меню и цены, уточните время завтраков и проложите маршрут."
 >
   <div class="journey">
     <div class="landing">
-      <section class="hero">
+      <section class="hero" aria-label="Пекарни PAUL в Минске">
         <div class="scene">
-          <img
-            src="/images/morning-1880.webp"
-            srcset="/images/morning-960.webp 960w, /images/morning-1440.webp 1440w, /images/morning-1880.webp 1880w"
-            sizes="(max-width: 760px) 174vw, 110vw"
-            alt=""
-            width="1881"
-            height="836"
-            fetchpriority="high"
-          />
-          <svg class="steam" viewBox="0 0 140 140" aria-hidden="true">
-            <defs>
-              <linearGradient id="warm" x1="0" x2="0" y1="0" y2="1">
-                <stop stop-color="#fff3e0" stop-opacity="0" />
-                <stop offset=".65" stop-color="#fff3e0" stop-opacity=".66" />
-                <stop offset="1" stop-color="#fff3e0" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <g stroke="url(#warm)" fill="none">
-              <path d="M56 140C37 108 88 90 55 56Q24 34 61 0" stroke-width="9" />
-              <path d="M72 140Q105 104 66 64T90 0" stroke-width="6" />
-              <path d="M88 140C64 122 120 102 83 63Q44 32 97 0" stroke-width="14" />
-            </g>
-          </svg>
+          {covers.map(([file, alt], i) => (
+            <img
+              class:list={['cover', file, { current: !i }]}
+              aria-hidden={i ? 'true' : 'false'}
+              src={'/images/minsk/' + file + (i ? '-1200.webp' : '-1560.webp')}
+              srcset={(i ? [720, 1200, 1920] : [840, 1560, 2160])
+                .map((w) => '/images/minsk/' + file + '-' + w + '.webp ' + w + 'w')
+                .join(', ')}
+              sizes="(max-width:760px) 166vw, 87vw"
+              alt={alt}
+              width="1200"
+              height={i ? 1200 : 900}
+              fetchpriority={i ? 'low' : 'high'}
+              loading={i ? 'lazy' : 'eager'}
+            />
+          ))}
         </div>
         <canvas class="pastry" aria-hidden="true"></canvas>
         <div class="wrap stage">
@@ -50,29 +52,28 @@ const photos = ['almond', 'breakfast', 'lemon', 'bread']
               <span></span>Boulangerie &amp; Pâtisserie
             </div>
             <h1>
-              Французская
+              Вкус Парижа
               <br />
-              <em>пекарня</em> PAUL
+              <em>в Минске</em>
             </h1>
             <p>
-              Свежая выпечка, завтраки и кофе
-              <br />в самом сердце Минска
+              Круассаны, кофе и французские десерты
+              <br />в пяти пекарнях PAUL
             </p>
             <div class="actions">
               <a class="button cream" href="/menu/">
-                <Icon name="book" />
-                Смотреть меню
+                Смотреть меню <Icon name="arrow" />
               </a>
-              <a class="button outline" href="#visit">
-                <Icon name="direction" />
-                Как добраться
+              <a class="button outline" data-picker href="#visit">
+                <Icon name="pin" />
+                Выбрать пекарню
               </a>
             </div>
           </div>
           <div class="quick">
-            <a href={c.map} target="_blank" rel="noopener">
+            <a href="#visit">
               <Icon name="pin" />
-              {c.street}
+              <span data-label>{b.label}</span>
             </a>
             <details class="hours">
               <summary>
@@ -80,8 +81,8 @@ const photos = ['almond', 'breakfast', 'lemon', 'bread']
                 <span id="today">Часы работы</span>
                 <Icon name="down" />
               </summary>
-              <div class="timebox">
-                {c.hours.map((d) => (
+              <div class="timebox" data-hours>
+                {b.hours.map((d) => (
                   <div>
                     <span>{d.days}</span>
                     <span>
@@ -92,29 +93,49 @@ const photos = ['almond', 'breakfast', 'lemon', 'bread']
               </div>
             </details>
           </div>
-          <Seal />
+          <div class="slides" hidden role="group" aria-label="Фотографии PAUL">
+            <span class="counter" aria-hidden="true">
+              <b>01</b>
+              <i></i>0{covers.length}
+            </span>
+            <span class="sr" aria-live="polite"></span>
+            <button aria-label="Предыдущее фото">
+              <Icon name="arrow" />
+            </button>
+            <button aria-label="Следующее фото">
+              <Icon name="arrow" />
+            </button>
+          </div>
         </div>
       </section>
       <section class="wrap picks" id="menu">
         <div class="section-head">
-          <h2>Из нашего меню</h2>
-          <a class="button outline" href="/menu/">
-            Всё меню
+          <h2>
+            Из нашего <em>меню</em>
+          </h2>
+          <a class="textlink" href="/menu/">
+            Всё меню <Icon name="arrow" />
           </a>
         </div>
         <div class="grid">
-          {photos.map((image, i) => {
-            const { id, title, items } = groups[i]
-            const [dish, size, price] = items[0]
+          {picks.map(([id, name, image]) => {
+            const { title, items } = groups.find((g) => g.id === id)!
+            const [dish, size, price] = items.find((row) => row[0] === name)!
             return (
               <a class="choice" href={'/menu/?section=' + id}>
                 <div class="frame">
                   <img
-                    src={'/images/' + image + '-620.webp'}
-                    srcset={'/images/' + image + '-320.webp 320w, /images/' + image + '-620.webp 620w'}
-                    sizes="(max-width: 760px) 46vw, 22vw"
-                    width="620"
-                    height="620"
+                    src={'/images/minsk/' + image + '-800.webp'}
+                    srcset={
+                      '/images/minsk/' +
+                      image +
+                      '-360.webp 360w, /images/minsk/' +
+                      image +
+                      '-800.webp 800w'
+                    }
+                    sizes="(max-width:760px) 46vw, 22vw"
+                    width="800"
+                    height="600"
                     alt=""
                     loading="lazy"
                   />
@@ -134,14 +155,42 @@ const photos = ['almond', 'breakfast', 'lemon', 'bread']
   <Sections />
   <script src="../bakery/scroll.ts"></script>
   <script>
-    import { cafe } from '../site'
-    const day = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Europe/Minsk' })
-    function update() {
-      const hours = cafe.hours[Number(['Sat', 'Sun'].includes(day.format(new Date())))]
-      document.getElementById('today')!.textContent = 'Сегодня · ' + hours.open + ' – ' + hours.close
+    const slides = document.querySelector<HTMLElement>('.slides')!
+    const photos = Array.from(document.querySelectorAll<HTMLImageElement>('.cover'))
+    let current = 0
+    function step(delta: number) {
+      current = (current + delta + photos.length) % photos.length
+      photos.forEach((img, i) => {
+        img.classList.toggle('current', i === current)
+        img.setAttribute('aria-hidden', String(i !== current))
+      })
+      slides.querySelector('b')!.textContent = String(current + 1).padStart(2, '0')
+      slides.querySelector('.sr')!.textContent = photos[current].alt
     }
-    update()
-    document.addEventListener('visibilitychange', update)
-    setInterval(update, 60000)
+    slides.querySelectorAll('button').forEach((btn, i) => (btn.onclick = () => step(i ? 1 : -1)))
+    slides.hidden = false
+    const hero = document.querySelector<HTMLElement>('.hero')!
+    let start: Touch | undefined
+    hero.addEventListener(
+      'touchstart',
+      (e) => {
+        start =
+          e.touches.length === 1 && !(e.target as Element).closest('a,button,summary')
+            ? e.touches[0]
+            : undefined
+      },
+      { passive: true },
+    )
+    hero.addEventListener(
+      'touchend',
+      (e) => {
+        if (!start || slides.inert) return
+        const dx = e.changedTouches[0].clientX - start.clientX
+        const dy = e.changedTouches[0].clientY - start.clientY
+        if (Math.abs(dx) > Math.max(48, 2 * Math.abs(dy))) step(dx < 0 ? 1 : -1)
+        start = undefined
+      },
+      { passive: true },
+    )
   </script>
 </Layout>

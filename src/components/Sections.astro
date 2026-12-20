@@ -1,19 +1,19 @@
 ---
-import { cafe as c, tel, route, money } from '../site'
+import { breakfastHours, breakfastPlaces, money } from '../site'
 import { groups } from '../menu'
-import Icon from './Icon.astro'
+import Locations from './Locations.astro'
 const sets = groups.find((g) => g.id === 'breakfast')!.items.slice(1, 3)
 ---
 
 <section id="breakfast" class="morning">
   <div class="split wrap">
     <img
-      src="/images/continental-1080.webp"
-      srcset="/images/continental-540.webp 540w, /images/continental-1080.webp 1080w"
+      src="/images/minsk/morningTable-640.webp"
+      srcset="/images/minsk/morningTable-320.webp 320w, /images/minsk/morningTable-640.webp 640w"
       sizes="(max-width:760px) 90vw,44vw"
-      width="1080"
-      height="716"
-      alt="Багет с маслом и джемом, кофе и апельсиновый сок"
+      width="640"
+      height="640"
+      alt="Эспрессо в чашке PAUL, тосты и тарталетка с голубикой"
       loading="lazy"
     />
     <div>
@@ -22,7 +22,10 @@ const sets = groups.find((g) => g.id === 'breakfast')!.items.slice(1, 3)
       </div>
       <h2>Завтраки в PAUL</h2>
       <p>
-        По будням до {c.hours[0].breakfast}, в выходные до {c.hours[1].breakfast}
+        {breakfastPlaces}. {breakfastHours}.{' '}
+        <a hidden data-breakfast-note data-picker class="textlink" href="#visit">
+          Сменить пекарню
+        </a>
       </p>
       <dl>
         {sets.map(([name, _, price, detail]) => (
@@ -56,52 +59,21 @@ const sets = groups.find((g) => g.id === 'breakfast')!.items.slice(1, 3)
     </p>
   </div>
   <img
-    src="/images/hands-1080.webp"
-    srcset="/images/hands-540.webp 540w, /images/hands-1080.webp 1080w"
+    src="/images/minsk/baguettes-1080.webp"
+    srcset="/images/minsk/baguettes-520.webp 520w, /images/minsk/baguettes-1080.webp 1080w"
     sizes="(max-width:760px) 90vw,44vw"
     width="1080"
-    height="716"
-    alt="Руки пекаря формуют тесто на столе, присыпанном мукой"
+    height="1920"
+    alt="Багеты в плетёной корзине в пекарне PAUL"
     loading="lazy"
   />
 </section>
-<section class="wrap visit" id="visit">
-  <div>
-    <h2>Как добраться</h2>
-    <p>
-      {c.city}, ул. {c.street}
-      <br />
-      Метро «Октябрьская»
-    </p>
-    <div class="actions">
-      <a href={route} target="_blank" rel="noopener" class="button dark">
-        <Icon name="direction" />
-        Пеший маршрут
-      </a>
-      <a href={c.map} target="_blank" rel="noopener" class="textlink">
-        Яндекс Карты
-      </a>
-    </div>
-  </div>
-  <div class="when">
-    <h3>Часы работы</h3>
-    {c.hours.map((d) => (
-      <div>
-        {d.days}
-        <span>
-          {d.open} – {d.close}
-        </span>
-      </div>
-    ))}
-    <a class="call" href={tel}>
-      <Icon name="phone" />
-      {c.phone}
-    </a>
-  </div>
-</section>
+<Locations />
 <style>
-  .split,
-  .visit {
+  .morning .textlink:hover {
+    color: var(--gold);
+  }
+  .split {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6vw;
@@ -134,14 +106,12 @@ const sets = groups.find((g) => g.id === 'breakfast')!.items.slice(1, 3)
     padding: 14px 0;
     border-top: 1px solid #fff4dc44;
   }
-  dt,
-  .when div {
+  dt {
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
-  dt,
-  h3 {
+  dt {
     font: 500 clamp(28px, 2.25vw, 44px)/1.1 var(--serif);
   }
   dt span {
@@ -160,46 +130,8 @@ const sets = groups.find((g) => g.id === 'breakfast')!.items.slice(1, 3)
   .story p + p {
     margin-top: 16px;
   }
-  .visit {
-    border-top: 1px solid var(--line);
-    align-items: baseline;
-  }
-  .visit h2 {
-    margin-top: 0;
-  }
-  .when {
-    max-width: 500px;
-  }
-  .when div {
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .when h3 {
-    margin-bottom: 16px;
-    font-weight: 600;
-  }
-  .when .call {
-    margin-top: 14px;
-    font-size: 20px;
-  }
-  .when .call:hover {
-    color: #905b27;
-  }
-  .visit .actions {
-    gap: 26px;
-    flex-wrap: wrap;
-  }
-  @media (max-width: 900px) {
-    .visit .actions {
-      gap: 12px;
-    }
-    .visit .button {
-      padding-inline: 18px;
-    }
-  }
   @media (max-width: 760px) {
-    .split,
-    .visit {
+    .split {
       grid-template-columns: 1fr;
       gap: 30px;
     }
@@ -210,9 +142,6 @@ const sets = groups.find((g) => g.id === 'breakfast')!.items.slice(1, 3)
     }
     h2 {
       font-size: clamp(36px, 10.5vw, 58px);
-    }
-    .visit .actions {
-      gap: 12px 20px;
     }
   }
 </style>

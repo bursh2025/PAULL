@@ -1,15 +1,18 @@
 ---
 import Layout from '../../components/Layout.astro'
+import DishPhoto from '../../components/DishPhoto.astro'
 import Icon from '../../components/Icon.astro'
 import { groups } from '../../menu'
-import { money, cafe as c, tel } from '../../site'
+import { money, cafe as c, defaultBranch as b, breakfastHours, breakfastPlaces } from '../../site'
 import '../../catalog.css'
+import photos from '../../dish-photos.json'
+const files = new Map(Object.entries(photos).map(([name, photo]) => [name, photo.file]))
 ---
 
 <Layout
   title="Меню PAUL в Минске — завтраки, выпечка и цены"
   description={
-    'Меню кафе PAUL, ' + c.street + '. Цены и вес блюд, завтраки, круассаны, сэндвичи, десерты и кофе.'
+    'Меню пекарен PAUL в Минске. Цены и вес блюд, завтраки, круассаны, сэндвичи, десерты и кофе.'
   }
 >
   <div class="wrap catalog">
@@ -55,7 +58,14 @@ import '../../catalog.css'
         </button>
       </div>
     </div>
-    <p class="intro">{c.street} · Цены в белорусских рублях</p>
+    <div class="intro">
+      <a data-picker href="/#visit">
+        <Icon name="pin" />
+        <span data-label>{b.label}</span>
+        <Icon name="down" />
+      </a>
+      <span>Меню сети в BYN · Цены и ассортимент могут отличаться в разных пекарнях.</span>
+    </div>
     <div class="listing">
       <nav class="filters" aria-label="Разделы меню">
         <a href="/menu/" data-filter="all">
@@ -79,12 +89,31 @@ import '../../catalog.css'
             <h2>{g.title}</h2>
             {g.id === 'breakfast' && (
               <p class="note">
-                Будни до {c.hours[0].breakfast} · Выходные до {c.hours[1].breakfast}
+                {breakfastPlaces}. {breakfastHours}.{' '}
+                <a hidden data-breakfast-note data-picker class="textlink" href="/#visit">
+                  Сменить пекарню
+                </a>
               </p>
             )}
             <ul>
               {g.items.map(([name, size, price, details]) => (
                 <li data-price={price} data-key={g.id + ':' + name + ':' + size}>
+                  {files.has(name) && (
+                    <a
+                      class="dish-photo"
+                      href={'/images/dishes/large/' + files.get(name)}
+                      aria-haspopup="dialog"
+                      aria-label={'Увеличить фото · ' + name}
+                    >
+                      <img
+                        src={'/images/dishes/' + files.get(name)}
+                        alt=""
+                        width="200"
+                        height="150"
+                        loading="lazy"
+                      />
+                    </a>
+                  )}
                   <div class="food">
                     <h3>{name}</h3> <span>{size}</span>
                     {details && <p>{details}</p>}
@@ -107,8 +136,8 @@ import '../../catalog.css'
           <a class="textlink" href={c.folder} target="_blank" rel="noopener">
             Оригиналы меню PAUL
           </a>
-          <a href={tel} class="textlink">
-            {c.phone}
+          <a data-tel href={b.tel} class="textlink">
+            <span data-phone>{b.phone}</span>
           </a>
         </aside>
       </div>
@@ -117,5 +146,6 @@ import '../../catalog.css'
       К разделам
     </a>
   </div>
+  <DishPhoto />
   <script src="../../catalog.ts"></script>
 </Layout>
