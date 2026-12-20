@@ -1,0 +1,133 @@
+---
+import '@fontsource-variable/manrope'
+import '@fontsource-variable/cormorant-garamond'
+import '@fontsource-variable/cormorant-garamond/wght-italic.css'
+import '../style.css'
+import Logo from './Logo.astro'
+import Icon from './Icon.astro'
+import { cafe as c, tel, nav } from '../site'
+interface Props {
+  title: string
+  description: string
+  home?: boolean
+}
+const { title, description, home = false } = Astro.props
+const absolute = (path: string) => new URL(path, Astro.site).href
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': ['Bakery', 'CafeOrCoffeeShop'],
+  name: c.brand,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: c.street,
+    addressLocality: c.city,
+    addressCountry: 'BY',
+  },
+  telephone: tel.slice(4),
+  url: absolute('/'),
+  geo: { '@type': 'GeoCoordinates', latitude: c.lat, longitude: c.lon },
+  hasMap: c.map,
+  sameAs: [c.instagram],
+  hasMenu: absolute('/menu/'),
+  servesCuisine: 'Французская',
+  openingHours: c.hours.map((d) => d.schema + ' ' + d.open + '-' + d.close),
+}
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={absolute(Astro.url.pathname)} />
+    <link rel="icon" href="/icon.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={absolute(Astro.url.pathname)} />
+    <meta property="og:image" content={absolute('/images/cover.jpg')} />
+    <meta name="theme-color" content="#20150c" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class:list={{ home }}>
+    <a class="skip" href="#main">
+      К содержанию
+    </a>
+    <header>
+      <div class="wrap bar">
+        <Logo />
+        <nav aria-label="Основная навигация">
+          {nav.map(([title, url]) => (
+            <a href={url}>{title}</a>
+          ))}
+        </nav>
+        <div class="tools">
+          <a class="call" href={tel} aria-label={'Позвонить ' + c.phone}>
+            <Icon name="phone" />
+            <span>{c.phone}</span>
+          </a>
+          <a class="insta" aria-label="Instagram PAUL" href={c.instagram} target="_blank" rel="noopener">
+            <Icon name="insta" />
+          </a>
+          <details class="mobile">
+            <summary aria-label="Навигация">
+              <Icon name="menu" />
+              <Icon name="close" />
+            </summary>
+            <nav aria-label="Разделы сайта">
+              {nav.map(([title, url]) => (
+                <a href={url}>{title}</a>
+              ))}
+              <a href={tel}>{c.phone}</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="bar">
+          <Logo />
+          <nav aria-label="В подвале">
+            {nav.map(([t, l]) => (
+              <a href={l}>{t}</a>
+            ))}
+          </nav>
+          <a class="call" href={c.instagram} target="_blank" rel="noopener">
+            <Icon name="insta" /> @paul.belarus
+          </a>
+        </div>
+        <div class="credit">
+          <span>
+            PAUL · {c.city} · {c.street}
+          </span>
+          <span>Демо сайта. Изображения созданы с помощью ИИ, подача может отличаться.</span>
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.querySelectorAll<HTMLDetailsElement>('details').forEach((el) => {
+        const close = () => {
+          el.open = false
+        }
+        document.addEventListener('keydown', (e) => {
+          if (el.open && e.key === 'Escape') {
+            close()
+            el.querySelector('summary')?.focus()
+          }
+        })
+        document.addEventListener('click', (e) => {
+          if (!el.contains(e.target as Node) || (e.target as Element).closest('a')) close()
+        })
+        el.addEventListener('focusout', (e) => {
+          if (e.relatedTarget && !el.contains(e.relatedTarget as Node)) close()
+        })
+      })
+    </script>
+  </body>
+</html>

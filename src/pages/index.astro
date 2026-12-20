@@ -1,0 +1,147 @@
+---
+import Layout from '../components/Layout.astro'
+import Icon from '../components/Icon.astro'
+import Seal from '../components/Seal.astro'
+import Sections from '../components/Sections.astro'
+import { cafe as c, money } from '../site'
+import { groups } from '../menu'
+const photos = ['almond', 'breakfast', 'lemon', 'bread']
+---
+
+<Layout
+  home
+  title={'PAUL — французская пекарня в Минске | ' + c.street}
+  description={
+    'Меню и цены PAUL на Интернациональной в Минске. Круассаны, завтраки, десерты и кофе. Часы работы и маршрут до пекарни.'
+  }
+>
+  <div class="journey">
+    <div class="landing">
+      <section class="hero">
+        <div class="scene">
+          <img
+            src="/images/morning-1880.webp"
+            srcset="/images/morning-960.webp 960w, /images/morning-1440.webp 1440w, /images/morning-1880.webp 1880w"
+            sizes="(max-width: 760px) 174vw, 110vw"
+            alt=""
+            width="1881"
+            height="836"
+            fetchpriority="high"
+          />
+          <svg class="steam" viewBox="0 0 140 140" aria-hidden="true">
+            <defs>
+              <linearGradient id="warm" x1="0" x2="0" y1="0" y2="1">
+                <stop stop-color="#fff3e0" stop-opacity="0" />
+                <stop offset=".65" stop-color="#fff3e0" stop-opacity=".66" />
+                <stop offset="1" stop-color="#fff3e0" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <g stroke="url(#warm)" fill="none">
+              <path d="M56 140C37 108 88 90 55 56Q24 34 61 0" stroke-width="9" />
+              <path d="M72 140Q105 104 66 64T90 0" stroke-width="6" />
+              <path d="M88 140C64 122 120 102 83 63Q44 32 97 0" stroke-width="14" />
+            </g>
+          </svg>
+        </div>
+        <canvas class="pastry" aria-hidden="true"></canvas>
+        <div class="wrap stage">
+          <div class="headline">
+            <div class="eyebrow">
+              <span></span>Boulangerie &amp; Pâtisserie
+            </div>
+            <h1>
+              Французская
+              <br />
+              <em>пекарня</em> PAUL
+            </h1>
+            <p>
+              Свежая выпечка, завтраки и кофе
+              <br />в самом сердце Минска
+            </p>
+            <div class="actions">
+              <a class="button cream" href="/menu/">
+                <Icon name="book" />
+                Смотреть меню
+              </a>
+              <a class="button outline" href="#visit">
+                <Icon name="direction" />
+                Как добраться
+              </a>
+            </div>
+          </div>
+          <div class="quick">
+            <a href={c.map} target="_blank" rel="noopener">
+              <Icon name="pin" />
+              {c.street}
+            </a>
+            <details class="hours">
+              <summary>
+                <Icon name="clock" />
+                <span id="today">Часы работы</span>
+                <Icon name="down" />
+              </summary>
+              <div class="timebox">
+                {c.hours.map((d) => (
+                  <div>
+                    <span>{d.days}</span>
+                    <span>
+                      {d.open} – {d.close}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </details>
+          </div>
+          <Seal />
+        </div>
+      </section>
+      <section class="wrap picks" id="menu">
+        <div class="section-head">
+          <h2>Из нашего меню</h2>
+          <a class="button outline" href="/menu/">
+            Всё меню
+          </a>
+        </div>
+        <div class="grid">
+          {photos.map((image, i) => {
+            const { id, title, items } = groups[i]
+            const [dish, size, price] = items[0]
+            return (
+              <a class="choice" href={'/menu/?section=' + id}>
+                <div class="frame">
+                  <img
+                    src={'/images/' + image + '-620.webp'}
+                    srcset={'/images/' + image + '-320.webp 320w, /images/' + image + '-620.webp 620w'}
+                    sizes="(max-width: 760px) 46vw, 22vw"
+                    width="620"
+                    height="620"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+                <div class="meta">
+                  {title} · {size}
+                </div>
+                <h3>{dish}</h3>
+                <span class="price">{money(price)}</span>
+              </a>
+            )
+          })}
+        </div>
+      </section>
+    </div>
+  </div>
+  <Sections />
+  <script src="../bakery/scroll.ts"></script>
+  <script>
+    import { cafe } from '../site'
+    const day = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Europe/Minsk' })
+    function update() {
+      const hours = cafe.hours[Number(['Sat', 'Sun'].includes(day.format(new Date())))]
+      document.getElementById('today')!.textContent = 'Сегодня · ' + hours.open + ' – ' + hours.close
+    }
+    update()
+    document.addEventListener('visibilitychange', update)
+    setInterval(update, 60000)
+  </script>
+</Layout>

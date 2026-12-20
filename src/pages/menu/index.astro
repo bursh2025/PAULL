@@ -1,0 +1,121 @@
+---
+import Layout from '../../components/Layout.astro'
+import Icon from '../../components/Icon.astro'
+import { groups } from '../../menu'
+import { money, cafe as c, tel } from '../../site'
+import '../../catalog.css'
+---
+
+<Layout
+  title="Меню PAUL в Минске — завтраки, выпечка и цены"
+  description={
+    'Меню кафе PAUL, ' + c.street + '. Цены и вес блюд, завтраки, круассаны, сэндвичи, десерты и кофе.'
+  }
+>
+  <div class="wrap catalog">
+    <div class="topline" id="start">
+      <h1>
+        Меню
+        <svg
+          class="grain"
+          aria-hidden="true"
+          viewBox="0 0 100 65"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-width="1.25"
+        >
+          {[0, 1].map((n) => (
+            <g transform={n ? 'translate(6 15) rotate(9 26 34) scale(.93)' : 'rotate(-5 26 34)'}>
+              <path d="M1 44Q41 29 78 13M14 39Q27 26 38 24M72 16L96 5" />
+              {Array.from({ length: 5 }, (_, i) => (
+                <g transform={'translate(' + (39 + i * 8) + ' ' + (29 - i * 3.3) + ') rotate(-23)'}>
+                  <path d="M0 0Q-1-6-9-9Q-9-3 0 0ZM2 0Q0 6-7 8Q-6 2 2 0ZM-9-9L-16-13M-7 8L-13 11" />
+                </g>
+              ))}
+              <path d="M76 14Q80 8 88 9Q85 13 76 14Z" />
+            </g>
+          ))}
+        </svg>
+      </h1>
+      <div class="controls js">
+        <label>
+          <Icon name="search" />
+          <input
+            type="search"
+            aria-label="Поиск по меню"
+            placeholder="Найти блюдо"
+            autocomplete="off"
+            maxlength="80"
+          />
+        </label>
+        <button class="button outline fav" aria-pressed="false">
+          <Icon name="heart" />
+          Мой выбор <span>0</span>
+        </button>
+      </div>
+    </div>
+    <p class="intro">{c.street} · Цены в белорусских рублях</p>
+    <div class="listing">
+      <nav class="filters" aria-label="Разделы меню">
+        <a href="/menu/" data-filter="all">
+          Все разделы
+        </a>
+        {groups.map((g) => (
+          <a href={'#' + g.id} data-filter={g.id}>
+            {g.title}
+          </a>
+        ))}
+      </nav>
+      <div class="results">
+        <div aria-live="polite" class="status"></div>
+        <div class="empty" hidden>
+          <h2></h2>
+          <p></p>
+          <button class="button dark">Показать всё меню</button>
+        </div>
+        {groups.map((g) => (
+          <section class="group" id={g.id}>
+            <h2>{g.title}</h2>
+            {g.id === 'breakfast' && (
+              <p class="note">
+                Будни до {c.hours[0].breakfast} · Выходные до {c.hours[1].breakfast}
+              </p>
+            )}
+            <ul>
+              {g.items.map(([name, size, price, details]) => (
+                <li data-price={price} data-key={g.id + ':' + name + ':' + size}>
+                  <div class="food">
+                    <h3>{name}</h3> <span>{size}</span>
+                    {details && <p>{details}</p>}
+                  </div>
+                  <span class="amount">{money(price)}</span>
+                  <button
+                    class="like js"
+                    aria-pressed="false"
+                    aria-label={'В мой выбор — ' + name + ' ' + size}
+                  >
+                    <Icon name="heart" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <aside>
+          <p>Здесь собраны блюда и напитки из меню PAUL. Наличие и состав можно уточнить в кафе.</p>
+          <a class="textlink" href={c.folder} target="_blank" rel="noopener">
+            Оригиналы меню PAUL
+          </a>
+          <a href={tel} class="textlink">
+            {c.phone}
+          </a>
+        </aside>
+      </div>
+    </div>
+    <a class="jump js" href="#start" hidden>
+      К разделам
+    </a>
+  </div>
+  <script src="../../catalog.ts"></script>
+</Layout>
