@@ -1,0 +1,245 @@
+#sections[open],
+#selection[open],
+#dish-viewer[open],
+#navigation[open] {
+  display: flex;
+  flex-direction: column;
+}
+.panel-list,
+.saved-list,
+#navigation nav,
+.dish-content {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.panel-list,
+.saved-list,
+#navigation nav,
+#search form {
+  padding: 0 var(--pad);
+}
+.panel-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-bottom: 14px;
+}
+.panel-list button,
+#navigation nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px;
+  padding: 8px 12px;
+  font-size: clamp(14px, 3.8vw, 16px);
+  text-align: left;
+  font-weight: 650;
+  gap: 5px;
+}
+.panel-list button {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.panel-list button:first-child {
+  grid-column: 1/-1;
+}
+.panel-list button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--ivory);
+}
+.panel-list button:not([aria-pressed='true']) .icon {
+  display: none;
+}
+#navigation nav a {
+  border-top: 1px solid var(--line);
+}
+#navigation nav a:hover {
+  color: var(--wine);
+}
+#search label {
+  display: flex;
+  align-items: center;
+  border: 1px solid #967a62;
+  padding: 0 14px;
+  gap: 10px;
+  border-radius: 12px;
+}
+#search label:focus-within {
+  box-shadow: 0 0 0 1px var(--ink);
+}
+#search input {
+  width: 100%;
+  min-width: 0;
+  background: none;
+  padding: 12px 0;
+  font-size: 16px;
+  outline: none;
+  border: 0;
+}
+#search .sheet-actions {
+  padding-inline: 0;
+  border-top: 0;
+}
+#search button.primary {
+  flex: 1.55;
+}
+.saved-empty {
+  padding: 16px 30px 32px;
+  text-align: center;
+}
+.saved-empty .icon {
+  margin: 0 auto 12px;
+  width: 32px;
+  height: 32px;
+  color: var(--wine);
+}
+.subtotal {
+  padding: 14px var(--pad);
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: #685042;
+}
+.total {
+  font-size: 20px;
+  font-weight: 750;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+[data-saved] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+[data-saved] button:first-child {
+  display: grid;
+  text-align: left;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 700;
+  flex: 1;
+  min-height: 48px;
+}
+[data-saved] button:first-child:has(img) {
+  grid-template-columns: auto minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+[data-saved] img {
+  width: clamp(54px, 16vw, 86px);
+  height: auto;
+  grid-row: 1/3;
+  border-radius: 8px;
+}
+[data-saved] small {
+  font-weight: 550;
+  font-size: 14px;
+  color: #685042;
+}
+#dish-viewer {
+  overflow: hidden;
+  width: min(94vw, 700px, 91dvh);
+}
+#dish-viewer .sheet-head {
+  padding-block: 10px;
+}
+#dish-viewer .eyebrow {
+  letter-spacing: 0.11em;
+}
+#dish-viewer .counter {
+  font-size: 13px;
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.picture {
+  aspect-ratio: 4/3;
+  width: 100%;
+  margin: auto;
+  background: #ede2d1;
+  max-width: 65dvh;
+}
+.picture img {
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.legend {
+  padding: 20px var(--pad);
+  overflow-wrap: anywhere;
+}
+.legend h2 {
+  font-size: clamp(30px, 8.5vw, 39px);
+  line-height: 1.06;
+  font-weight: 550;
+}
+.details:not(:empty) {
+  margin-top: 12px;
+  font-size: 15px;
+}
+.portion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 15px;
+}
+.portion:before {
+  content: '';
+  height: 1px;
+  width: 30px;
+  background: #a06b2e;
+  order: 1;
+}
+.portion strong {
+  font-size: 19px;
+  order: 2;
+}
+.arrows {
+  display: flex;
+  gap: 6px;
+}
+.arrows button:first-child svg {
+  transform: rotate(180deg);
+}
+.sheet-actions .like {
+  color: var(--wine);
+}
+@media (max-width: 900px) {
+  #dish-viewer {
+    width: min(100%, 620px);
+  }
+  #dish-viewer .sheet-head {
+    padding-block: 17px 7px;
+  }
+}
+@media (max-height: 500px) and (min-width: 540px) {
+  .dish-content:has(.picture:not([hidden])) {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+  }
+  .legend {
+    padding-block: 8px;
+  }
+  .legend h2 {
+    font-size: 28px;
+  }
+  .sheet-actions {
+    padding-block: 8px calc(8px + env(safe-area-inset-bottom));
+  }
+  .sheet-head {
+    padding-block: 18px 8px;
+  }
+  .panel-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .panel-list button:first-child {
+    grid-column: auto;
+  }
+  .subtotal {
+    padding-block: 6px;
+  }
+}

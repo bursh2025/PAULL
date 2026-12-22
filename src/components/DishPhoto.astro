@@ -2,16 +2,26 @@
 import Icon from './Icon.astro'
 ---
 
-<dialog id="dish-viewer" aria-labelledby="picture-title">
-  <button class="dismiss" aria-label="Закрыть фото" autofocus>
-    <Icon name="close" />
-  </button>
-  <div class="picture"></div>
-  <div class="legend">
-    <div aria-live="polite">
+<dialog id="dish-viewer" class="sheet" aria-labelledby="picture-title">
+  <div class="sheet-head">
+    <span class="eyebrow"></span>
+    <span class="counter"></span>
+    <button class="dismiss" data-close aria-label="Закрыть" autofocus>
+      <Icon name="close" />
+    </button>
+  </div>
+  <div class="dish-content">
+    <div class="picture"></div>
+    <div class="legend" aria-live="polite" aria-atomic="true">
       <h2 id="picture-title"></h2>
-      <p></p>
+      <p class="details"></p>
+      <div class="portion">
+        <span></span>
+        <strong></strong>
+      </div>
     </div>
+  </div>
+  <div class="sheet-actions">
     <div class="arrows">
       <button aria-label="Предыдущее блюдо">
         <Icon name="arrow" />
@@ -20,128 +30,11 @@ import Icon from './Icon.astro'
         <Icon name="arrow" />
       </button>
     </div>
+    <button class="primary" data-close>
+      К меню
+    </button>
+    <button class="like" aria-label="В мой выбор" aria-pressed="false">
+      <Icon name="heart" />
+    </button>
   </div>
 </dialog>
-<script>
-  const dialog = document.querySelector<HTMLDialogElement>('#dish-viewer')!
-  const arrows = dialog.querySelector<HTMLElement>('.arrows')!
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.dish-photo'))
-  let current = 0
-  let gallery: HTMLAnchorElement[] = []
-  function show(index: number) {
-    current = (index + gallery.length) % gallery.length
-    const link = gallery[current]
-    const row = link.closest('li')!
-    const name = row.querySelector('h3')!.textContent!
-    dialog.querySelector('h2')!.textContent = name
-    dialog.querySelector('p')!.textContent =
-      row.querySelector('.food span')!.textContent + ' · ' + row.querySelector('.amount')!.textContent
-    const photo = new Image()
-    photo.alt = name
-    photo.onerror = () => {
-      photo.onerror = null
-      photo.src = link.querySelector('img')!.src
-    }
-    photo.src = link.href
-    dialog.querySelector('.picture')!.replaceChildren(photo)
-    arrows.hidden = gallery.length < 2
-  }
-  links.forEach((link) =>
-    link.addEventListener('click', (e) => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
-      e.preventDefault()
-      gallery = links.filter((a) => !a.closest('li')!.hidden)
-      show(gallery.indexOf(link))
-      dialog.showModal()
-    }),
-  )
-  arrows
-    .querySelectorAll('button')
-    .forEach((btn, i) => (btn.onclick = () => show(current + (i ? 1 : -1))))
-  dialog.querySelector('.dismiss')!.addEventListener('click', () => dialog.close())
-  dialog.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close()
-  })
-  dialog.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') show(current + 1)
-    if (e.key === 'ArrowLeft') show(current - 1)
-  })
-</script>
-<style>
-  :global(html:has(#dish-viewer[open])) {
-    overflow: hidden;
-  }
-  dialog {
-    border: 0;
-    padding: 0;
-    width: min(760px, 94vw, 96dvh);
-    max-width: none;
-    max-height: 94dvh;
-    color: var(--ink);
-    background: var(--ivory);
-    border-radius: 7px;
-  }
-  dialog::backdrop {
-    background: #160f09bd;
-    backdrop-filter: blur(6px);
-  }
-  .picture {
-    aspect-ratio: 4/3;
-    background: #241a15;
-  }
-  .picture :global(img) {
-    height: 100%;
-    object-fit: contain;
-  }
-  .legend,
-  .arrows,
-  button {
-    display: flex;
-    align-items: center;
-  }
-  .legend {
-    padding: clamp(16px, 3vw, 30px);
-    justify-content: space-between;
-    gap: 14px;
-  }
-  h2 {
-    font-size: clamp(25px, 3vw, 38px);
-    overflow-wrap: anywhere;
-    letter-spacing: -0.03em;
-  }
-  p {
-    margin-top: 10px;
-    font-size: 15px;
-  }
-  .arrows {
-    gap: 8px;
-  }
-  button {
-    justify-content: center;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    width: 44px;
-    height: 44px;
-  }
-  .arrows button:first-child :global(svg) {
-    transform: rotate(180deg);
-  }
-  .dismiss {
-    position: absolute;
-    z-index: 1;
-    right: 13px;
-    top: 13px;
-    background: var(--ivory);
-  }
-  button:hover {
-    background: var(--gold);
-  }
-  @media (max-width: 480px), (max-height: 480px) {
-    .legend {
-      flex-wrap: wrap;
-    }
-    .arrows {
-      margin-left: auto;
-    }
-  }
-</style>

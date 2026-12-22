@@ -1,3 +1,5 @@
+import { openSheet, setupSheet, commitSheet, closeSheet } from './sheets'
+import { dishViewer } from './viewer'
 import { money } from './site'
 
 const all = <T extends HTMLElement>(selector: string) =>
@@ -5,10 +7,18 @@ const all = <T extends HTMLElement>(selector: string) =>
 const filters = all<HTMLAnchorElement>('[data-filter]')
 const groups = all('.group')
 const items = all('li[data-key]')
-const input = document.querySelector<HTMLInputElement>('input[type=search]')!
+const input = document.querySelector<HTMLInputElement>('.controls input')!
 const savedButton = document.querySelector<HTMLButtonElement>('.fav')!
 const empty = document.querySelector<HTMLElement>('.empty')!
 const status = document.querySelector<HTMLElement>('.status')!
+const selection = document.querySelector<HTMLDialogElement>('#selection')!
+const savedList = selection.querySelector<HTMLElement>('.saved-list')!
+const badge = document.querySelector<HTMLElement>('.dock [aria-controls=selection] span')!
+const search = document.querySelector<HTMLDialogElement>('#search')!
+const query = search.querySelector('input')!
+const sections = document.querySelector<HTMLDialogElement>('#sections')!
+const choices = all<HTMLButtonElement>('[data-section]')
+const clear = document.querySelector<HTMLButtonElement>('.clear')!
 const key = 'paul-minsk:selection-v1'
 const norm = (s: string) => s.toLowerCase().replaceAll('ё', 'е').trim()
 const saved = new Set<string>()
@@ -26,6 +36,8 @@ const haystack = items.map((item) =>
   ),
 )
 
+const matchesQuery = (text: string, tokens: string[]) => tokens.every((word) => text.includes(word))
+
 function render() {
   const tokens = norm(input.value).split(/\s+/)
   const favorite = section === 'saved'
@@ -34,10 +46,10 @@ function render() {
   items.forEach((item, index) => {
     const chosen = saved.has(item.dataset.key!)
     const matches = favorite ? chosen : section === 'all' || item.closest('section')!.id === section
-    item.hidden = !matches || !tokens.every((t) => haystack[index].includes(t))
+    item.hidden = !matches || !matchesQuery(haystack[index], tokens)
     if (!item.hidden) count++
     if (chosen) total += Math.round(Number(item.dataset.price) * 100)
-    item.querySelector('button')!.setAttribute('aria-pressed', String(chosen))
+    item.querySelector('.like')!.setAttribute('aria-pressed', String(chosen))
   })
   groups.forEach((group) => (group.hidden = !group.querySelector('li:not([hidden])')))
   filters.forEach((a) =>
@@ -45,13 +57,22 @@ function render() {
       ? a.setAttribute('aria-current', 'true')
       : a.removeAttribute('aria-current'),
   )
+  choices.forEach((button) =>
+    button.setAttribute('aria-pressed', String(button.dataset.section === section)),
+  )
+  badge.hidden = !saved.size
+  badge.textContent = String(saved.size)
+  selection.querySelector<HTMLElement>('.saved-empty')!.hidden = !!saved.size
+  selection.querySelector<HTMLElement>('.subtotal')!.hidden = !saved.size
+  selection.querySelector('.total')!.textContent = 'Итого ' + money(total / 100)
+  clear.hidden = !input.value && !favorite
   savedButton.setAttribute('aria-pressed', String(favorite))
   savedButton.querySelector('span')!.textContent = String(saved.size)
   status.textContent =
     favorite && count
       ? 'Итого ' + money(total / 100) + ' · По одной порции каждого блюда. Заказ не оформлен.'
       : input.value
-        ? 'Найдено позиций: ' + count
+        ? '«' + input.value + '» · ' + count
         : ''
   empty.hidden = !!count
   empty.querySelector('h2')!.textContent = favorite ? 'Список пока пуст' : 'Ничего не нашли'
@@ -71,12 +92,23 @@ function restore() {
   section = s === 'saved' || groups.some((g) => g.id === s) ? s : 'all'
   input.value = section === 'saved' ? '' : (params.get('q') || '').slice(0, 80)
   render()
+  centerFilter()
 }
-function select(s: string) {
+
+function centerFilter() {
+  const active = filters.find((link) => link.hasAttribute('aria-current'))
+  if (!active) return
+  const strip = active.parentElement!
+  strip.scrollLeft = active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2
+}
+
+function select(s: string, panel?: HTMLDialogElement, value = '') {
   section = s
-  input.value = ''
-  history.pushState({ returnToList: s === 'saved' }, '', url())
+  input.value = value
+  if (panel) commitSheet(panel, url())
+  else history.pushState({ returnToList: s === 'saved' }, '', url())
   render()
+  centerFilter()
   window.scrollTo({ top: 0, behavior: 'instant' })
 }
 filters.forEach((a) =>
@@ -96,40 +128,159 @@ savedButton.onclick = () => {
   if (section === 'saved' && history.state?.returnToList) history.back()
   else select(section === 'saved' ? 'all' : 'saved')
 }
+clear.onclick = () => select('all')
 empty.querySelector('button')!.onclick = () => {
   select('all')
-  input.focus()
+  if (input.offsetWidth) input.focus()
 }
+
+function toggle(item: HTMLElement) {
+  const id = item.dataset.key!
+  if (saved.has(id)) saved.delete(id)
+  else saved.add(id)
+  try {
+    localStorage.setItem(key, JSON.stringify([...saved]))
+  } catch {}
+  render()
+  if (selection.open) renderSaved()
+}
+
+const view = dishViewer(toggle)
 items.forEach((item) => {
-  const button = item.querySelector('button')!
+  const button = item.querySelector<HTMLButtonElement>('.like')!
   button.onclick = () => {
-    const id = item.dataset.key!
-    if (saved.has(id)) saved.delete(id)
-    else saved.add(id)
-    try {
-      localStorage.setItem(key, JSON.stringify([...saved]))
-    } catch {}
-    render()
+    toggle(item)
     if (item.hidden)
       (
-        document.querySelector<HTMLButtonElement>('.group:not([hidden]) li:not([hidden]) button') ||
+        document.querySelector<HTMLButtonElement>('.group:not([hidden]) li:not([hidden]) .like') ||
         savedButton
       ).focus()
   }
+  const link = item.querySelector('.dish-photo')
+  if (!link) {
+    const title = item.querySelector('h3')!
+    const trigger = document.createElement('button')
+    trigger.textContent = title.textContent
+    trigger.setAttribute('aria-haspopup', 'dialog')
+    title.replaceChildren(trigger)
+  }
+  item.addEventListener('click', (event) => {
+    if (
+      button.contains(event.target as Node) ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.metaKey ||
+      event.altKey
+    )
+      return
+    event.preventDefault()
+    view(
+      item,
+      items.filter((row) => !row.hidden),
+    )
+  })
 })
+
+function renderSaved() {
+  const selected = items.filter((item) => saved.has(item.dataset.key!))
+  const rows = selected.map((item, index) => {
+    const row = document.createElement('div')
+    row.dataset.saved = item.dataset.key!
+    const open = document.createElement('button')
+    open.setAttribute('aria-haspopup', 'dialog')
+    const name = document.createElement('span')
+    name.textContent = item.querySelector('h3')!.textContent
+    const amount = document.createElement('small')
+    amount.textContent =
+      item.querySelector('.food span')!.textContent + ' · ' + item.querySelector('.amount')!.textContent
+    const photo = item.querySelector('img')
+    if (photo) {
+      const thumb = new Image()
+      thumb.alt = ''
+      thumb.src = photo.src
+      open.append(thumb)
+    }
+    open.append(name, amount)
+    open.onclick = () => view(item, selected, true)
+    const remove = item.querySelector('.like')!.cloneNode(true) as HTMLButtonElement
+    remove.setAttribute('aria-label', 'Убрать из выбора — ' + name.textContent)
+    remove.onclick = () => {
+      toggle(item)
+      const next = savedList.querySelectorAll<HTMLButtonElement>('.like')
+      ;(
+        next[index] ||
+        next[index - 1] ||
+        selection.querySelector<HTMLButtonElement>('[data-close]')!
+      ).focus()
+    }
+    row.append(open, remove)
+    return row
+  })
+  savedList.replaceChildren(...rows)
+}
+
+function previewSearch() {
+  const tokens = norm(query.value).split(/\s+/)
+  const count = haystack.filter((entry) => matchesQuery(entry, tokens)).length
+  search.querySelector('[type=submit]')!.textContent = !query.value.trim()
+    ? 'Показать всё'
+    : count
+      ? 'Показать · ' + count
+      : 'Нет совпадений'
+}
+query.oninput = previewSearch
+query.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !event.isComposing) {
+    event.preventDefault()
+    closeSheet(search)
+  }
+})
+search.querySelector('form')!.onsubmit = (e) => {
+  e.preventDefault()
+  select('all', search, query.value.trim())
+}
+choices.forEach((btn) => {
+  btn.onclick = () => select(btn.dataset.section!, sections)
+})
+const navigation = document.querySelector<HTMLDialogElement>('#navigation')!
+const summary = document.querySelector<HTMLElement>('header .mobile summary')!
+navigation.querySelector('.sheet-actions')!.before(document.querySelector('header .mobile nav')!)
+summary.setAttribute('aria-haspopup', 'dialog')
+summary.setAttribute('aria-controls', navigation.id)
+summary.onclick = (event) => {
+  event.preventDefault()
+  openSheet(navigation)
+}
+
+for (const panel of [sections, search, selection, navigation]) setupSheet(panel)
+all<HTMLButtonElement>('.dock button:not([data-picker])').forEach((btn) => {
+  btn.onclick = () => {
+    const panel = document.getElementById(btn.getAttribute('aria-controls')!) as HTMLDialogElement
+    if (panel === search) {
+      query.value = input.value
+      previewSearch()
+    }
+    if (panel === selection) renderSaved()
+    openSheet(panel)
+    if (panel === selection) savedList.scrollTop = 0
+    if (panel === search) {
+      query.select()
+      fitSearch()
+    }
+  }
+})
+// Keep the input and submit button above the virtual keyboard, including iOS Safari.
+const viewport = window.visualViewport
+function fitSearch() {
+  if (!viewport || !search.open || viewport.scale !== 1) return
+  search.style.bottom = Math.max(0, innerHeight - viewport.height - viewport.offsetTop) + 'px'
+  search.style.maxHeight = viewport.height + 'px'
+}
+if (viewport) {
+  viewport.addEventListener('resize', fitSearch)
+  viewport.addEventListener('scroll', fitSearch)
+}
 window.addEventListener('popstate', restore)
 window.addEventListener('pageshow', restore)
 restore()
 document.documentElement.classList.add('enhanced')
-const jump = document.querySelector<HTMLElement>('.jump')!
-new IntersectionObserver(
-  ([entry]) => {
-    jump.hidden = entry.isIntersecting
-  },
-  { rootMargin: '350px' },
-).observe(document.querySelector('.intro')!)
-jump.addEventListener('click', (e) => {
-  e.preventDefault()
-  filters[0].focus({ preventScroll: true })
-  window.scrollTo({ top: 0 })
-})

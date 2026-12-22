@@ -1,0 +1,100 @@
+---
+import Icon from './Icon.astro'
+import { groups } from '../menu'
+---
+
+<nav class="dock js" aria-label="Действия с меню">
+  <button aria-controls="sections" aria-haspopup="dialog">
+    <Icon name="grid" />
+    Разделы
+  </button>
+  <button aria-controls="search" aria-haspopup="dialog">
+    <Icon name="search" />
+    Поиск
+  </button>
+  <button aria-controls="selection" aria-haspopup="dialog">
+    <Icon name="heart" />
+    Мой выбор <span hidden></span>
+  </button>
+  <button aria-controls="picker" data-picker>
+    <Icon name="pin" />
+    Пекарня
+  </button>
+</nav>
+
+<dialog id="sections" class="sheet" aria-labelledby="sections-title">
+  <div class="sheet-head">
+    <h2 id="sections-title">Разделы меню</h2>
+  </div>
+  <div class="panel-list">
+    <button data-section="all">
+      Всё меню <Icon name="check" />
+    </button>
+    {groups.map((g) => (
+      <button data-section={g.id}>
+        {g.title}
+        <Icon name="check" />
+      </button>
+    ))}
+  </div>
+  <div class="sheet-actions">
+    <button data-close>Закрыть</button>
+  </div>
+</dialog>
+
+<dialog id="search" class="sheet" aria-labelledby="search-title">
+  <div class="sheet-head">
+    <h2 id="search-title">Поиск по меню</h2>
+  </div>
+  <form role="search">
+    <label>
+      <Icon name="search" />
+      <input
+        type="search"
+        aria-label="Найти блюдо"
+        placeholder="Например, круассан"
+        enterkeyhint="search"
+        autocomplete="off"
+        maxlength="80"
+        autofocus
+      />
+    </label>
+    <div class="sheet-actions">
+      <button type="button" data-close>
+        Отмена
+      </button>
+      <button type="submit" class="primary" aria-live="polite">
+        Показать всё
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="selection" class="sheet" aria-labelledby="selection-title">
+  <div class="sheet-head">
+    <h2 id="selection-title">Мой выбор</h2>
+  </div>
+  <div class="saved-list"></div>
+  <div class="saved-empty">
+    <Icon name="heart" />
+    Нажмите на сердце рядом с блюдом, чтобы сохранить его здесь.
+  </div>
+  <div class="subtotal">
+    <div class="total" aria-live="polite"></div>
+    <p>По одной порции каждого блюда. Заказ не оформлен.</p>
+  </div>
+  <div class="sheet-actions">
+    <button class="primary" data-close>
+      К меню
+    </button>
+  </div>
+</dialog>
+
+<dialog id="navigation" class="sheet" aria-label="Навигация по сайту">
+  <div class="sheet-head">
+    <h2>PAUL в Минске</h2>
+  </div>
+  <div class="sheet-actions">
+    <button data-close>Закрыть</button>
+  </div>
+</dialog>

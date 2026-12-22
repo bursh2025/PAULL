@@ -1,15 +1,16 @@
 ---
 import { branches } from '../site'
 import { sitePath } from '../paths'
+import '../sheets.css'
 import Icon from './Icon.astro'
 ---
 
-<dialog id="picker" aria-labelledby="picker-title">
-  <div class="picker-head">
+<dialog class="sheet" id="picker" aria-labelledby="picker-title">
+  <div class="picker-head sheet-head">
     <h2 id="picker-title">
       Выберите <em>пекарню</em>
     </h2>
-    <button aria-label="Закрыть" autofocus>
+    <button data-close aria-label="Закрыть" autofocus>
       <Icon name="close" />
     </button>
   </div>
@@ -32,12 +33,17 @@ import Icon from './Icon.astro'
     <Icon name="pin" />
     Все пекарни на карте
   </a>
+  <div class="sheet-actions">
+    <button data-close>Закрыть</button>
+  </div>
 </dialog>
 <span class="sr" id="branch-announcement" role="status"></span>
 <script src="../branches.ts"></script>
 <style>
-  :global(html:has(#picker[open])) {
-    overflow: hidden;
+  @media (min-width: 901px) {
+    .sheet-actions {
+      display: none;
+    }
   }
   #picker {
     color: var(--ink);
@@ -153,12 +159,30 @@ import Icon from './Icon.astro'
     width: 74%;
     height: auto;
   }
+  @media (max-width: 900px) {
+    #picker.sheet {
+      width: min(100%, 620px);
+      padding-bottom: 0;
+      max-height: 94dvh;
+    }
+    .picker-head {
+      padding-block: 18px 8px;
+    }
+    .sheet-actions {
+      position: sticky;
+      bottom: 0;
+    }
+    .place {
+      padding-block: 9px;
+      scroll-margin-bottom: 90px;
+    }
+  }
   @media (max-height: 600px) {
     .place {
       padding-block: 8px;
     }
   }
-  @media (prefers-reduced-motion: no-preference) {
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
     #picker[open] {
       animation: reveal 180ms ease-out;
     }

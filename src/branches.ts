@@ -1,3 +1,4 @@
+import { openSheet, setupSheet, closeSheet } from './sheets'
 import { branches, defaultBranch, type Branch } from './site'
 
 const all = <T extends HTMLElement = HTMLElement>(selector: string) =>
@@ -107,7 +108,7 @@ options.forEach((btn) => {
     } catch {
       /* Сохраняем выбор в открытой вкладке. */
     }
-    picker.close()
+    closeSheet(picker)
     announcement.textContent = 'Выбрана пекарня PAUL · ' + b.label
   })
 })
@@ -117,16 +118,10 @@ all('[data-picker]').forEach((el) => {
   el.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return
     e.preventDefault()
-    picker.showModal()
+    openSheet(picker)
   })
 })
-picker.querySelector('button')!.onclick = () => picker.close()
-picker.querySelector('.on-map')!.addEventListener('click', () => picker.close())
-picker.addEventListener('click', (e) => {
-  if (e.target !== picker) return
-  const { left, right, top, bottom } = picker.getBoundingClientRect()
-  if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) picker.close()
-})
+setupSheet(picker)
 restore()
 window.addEventListener('pageshow', restore)
 window.addEventListener('storage', (e) => {

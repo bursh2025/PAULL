@@ -1,11 +1,13 @@
 ---
 import { sitePath } from '../../paths'
 import Layout from '../../components/Layout.astro'
+import MenuPanels from '../../components/MenuPanels.astro'
 import DishPhoto from '../../components/DishPhoto.astro'
 import Icon from '../../components/Icon.astro'
 import { groups } from '../../menu'
 import { money, cafe as c, defaultBranch as b, breakfastHours, breakfastPlaces } from '../../site'
 import '../../catalog.css'
+import '../../menu-panels.css'
 import photos from '../../dish-photos.json'
 const files = new Map(Object.entries(photos).map(([name, photo]) => [name, photo.file]))
 ---
@@ -17,7 +19,7 @@ const files = new Map(Object.entries(photos).map(([name, photo]) => [name, photo
   }
 >
   <div class="wrap catalog">
-    <div class="topline" id="start">
+    <div class="topline">
       <h1>
         Меню
         <svg
@@ -65,12 +67,14 @@ const files = new Map(Object.entries(photos).map(([name, photo]) => [name, photo
         <span data-label>{b.label}</span>
         <Icon name="down" />
       </a>
-      <span>Меню сети в BYN · Цены и ассортимент могут отличаться в разных пекарнях.</span>
+      <span>Цены в BYN и выбор блюд зависят от пекарни.</span>
     </div>
     <div class="listing">
       <nav class="filters" aria-label="Разделы меню">
         <a href={sitePath('/menu/')} data-filter="all">
-          Все разделы
+          <span>
+            Все<span class="long-label"> разделы</span>
+          </span>
         </a>
         {groups.map((g) => (
           <a href={'#' + g.id} data-filter={g.id}>
@@ -79,7 +83,12 @@ const files = new Map(Object.entries(photos).map(([name, photo]) => [name, photo
         ))}
       </nav>
       <div class="results">
-        <div aria-live="polite" class="status"></div>
+        <div class="summary">
+          <div aria-live="polite" class="status"></div>
+          <button hidden class="clear" aria-label="Сбросить фильтры">
+            <Icon name="close" />
+          </button>
+        </div>
         <div class="empty" hidden>
           <h2></h2>
           <p></p>
@@ -97,38 +106,49 @@ const files = new Map(Object.entries(photos).map(([name, photo]) => [name, photo
               </p>
             )}
             <ul>
-              {g.items.map(([name, size, price, details]) => (
-                <li data-price={price} data-key={g.id + ':' + name + ':' + size}>
-                  {files.has(name) && (
-                    <a
-                      class="dish-photo"
-                      href={sitePath('/images/dishes/large/') + files.get(name)}
-                      aria-haspopup="dialog"
-                      aria-label={'Увеличить фото · ' + name}
+              {[...g.items]
+                .sort(([a], [b]) => Number(files.has(b)) - Number(files.has(a)))
+                .map(([name, size, price, details]) => (
+                  <li data-price={price} data-key={g.id + ':' + name + ':' + size}>
+                    {files.has(name) && (
+                      <a
+                        class="dish-photo"
+                        href={sitePath('/images/dishes/large/') + files.get(name)}
+                        aria-haspopup="dialog"
+                        aria-label={'Открыть · ' + name}
+                      >
+                        <img
+                          src={sitePath('/images/dishes/') + files.get(name)}
+                          alt=""
+                          srcset={
+                            sitePath('/images/dishes/') +
+                            files.get(name) +
+                            ' 200w, ' +
+                            sitePath('/images/dishes/card/') +
+                            files.get(name) +
+                            ' 480w'
+                          }
+                          sizes="(max-width: 600px) 45vw, (max-width: 900px) 30vw, 110px"
+                          width="200"
+                          height="150"
+                          loading="lazy"
+                        />
+                      </a>
+                    )}
+                    <div class="food">
+                      <h3>{name}</h3> <span>{size}</span>
+                      {details && <p>{details}</p>}
+                    </div>
+                    <span class="amount">{money(price)}</span>
+                    <button
+                      class="like js"
+                      aria-pressed="false"
+                      aria-label={'В мой выбор — ' + name + ' ' + size}
                     >
-                      <img
-                        src={sitePath('/images/dishes/') + files.get(name)}
-                        alt=""
-                        width="200"
-                        height="150"
-                        loading="lazy"
-                      />
-                    </a>
-                  )}
-                  <div class="food">
-                    <h3>{name}</h3> <span>{size}</span>
-                    {details && <p>{details}</p>}
-                  </div>
-                  <span class="amount">{money(price)}</span>
-                  <button
-                    class="like js"
-                    aria-pressed="false"
-                    aria-label={'В мой выбор — ' + name + ' ' + size}
-                  >
-                    <Icon name="heart" />
-                  </button>
-                </li>
-              ))}
+                      <Icon name="heart" />
+                    </button>
+                  </li>
+                ))}
             </ul>
           </section>
         ))}
@@ -143,9 +163,7 @@ const files = new Map(Object.entries(photos).map(([name, photo]) => [name, photo
         </aside>
       </div>
     </div>
-    <a class="jump js" href="#start" hidden>
-      К разделам
-    </a>
+    <MenuPanels />
   </div>
   <DishPhoto />
   <script src="../../catalog.ts"></script>
