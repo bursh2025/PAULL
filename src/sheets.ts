@@ -87,7 +87,7 @@ export function setupSheet(dialog: HTMLDialogElement, swipe?: (step: number) => 
       reset()
       if (event.touches.length !== 1 || !mobile.matches) return
       const target = event.target as Element
-      if (target.closest('input')) return
+      if (target.closest('input, [data-pan]')) return
       const finger = event.touches[0]
       const scrollable = target.closest('.dish-content,.saved-list,.panel-list,nav') || dialog
       start = { x: finger.clientX, y: finger.clientY, canClose: scrollable.scrollTop <= 0 }

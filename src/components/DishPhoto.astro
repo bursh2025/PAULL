@@ -6,6 +6,9 @@ import Icon from './Icon.astro'
   <div class="sheet-head">
     <span class="eyebrow"></span>
     <span class="counter"></span>
+    <button class="zoom" aria-haspopup="dialog" aria-controls="dish-zoom">
+      Увеличить
+    </button>
     <button class="dismiss" data-close aria-label="Закрыть" autofocus>
       <Icon name="close" />
     </button>
@@ -14,27 +17,29 @@ import Icon from './Icon.astro'
     <div class="picture"></div>
     <div class="legend" aria-live="polite" aria-atomic="true">
       <h2 id="picture-title"></h2>
-      <p class="details"></p>
       <div class="portion">
         <span></span>
         <strong></strong>
       </div>
+      <p class="details"></p>
     </div>
   </div>
   <div class="sheet-actions">
-    <div class="arrows">
-      <button aria-label="Предыдущее блюдо">
-        <Icon name="arrow" />
-      </button>
-      <button aria-label="Следующее блюдо">
-        <Icon name="arrow" />
-      </button>
-    </div>
     <button class="primary" data-close>
       К меню
     </button>
     <button class="like" aria-label="В мой выбор" aria-pressed="false">
       <Icon name="heart" />
+    </button>
+  </div>
+</dialog>
+
+<dialog id="dish-zoom" class="sheet" aria-label="Фотография блюда">
+  <div class="zoom-window" data-pan tabindex="0" role="region" aria-label="Область просмотра"></div>
+  <div class="sheet-actions">
+    <button class="scale">Вписать</button>
+    <button class="primary" data-close autofocus>
+      К блюду
     </button>
   </div>
 </dialog>

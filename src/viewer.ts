@@ -3,7 +3,10 @@ import { setupSheet, openSheet } from './sheets'
 export function dishViewer(toggle: (item: HTMLElement) => void) {
   const dialog = document.querySelector<HTMLDialogElement>('#dish-viewer')!
   const picture = dialog.querySelector<HTMLElement>('.picture')!
-  const arrows = dialog.querySelector<HTMLElement>('.arrows')!
+  const zoom = dialog.querySelector<HTMLButtonElement>('.zoom')!
+  const full = document.querySelector<HTMLDialogElement>('#dish-zoom')!
+  const viewport = full.querySelector<HTMLElement>('.zoom-window')!
+  const scale = full.querySelector<HTMLButtonElement>('.scale')!
   const like = dialog.querySelector<HTMLButtonElement>('.like')!
   let current = 0
   let gallery: HTMLElement[] = []
@@ -18,14 +21,13 @@ export function dishViewer(toggle: (item: HTMLElement) => void) {
     const link = row.querySelector<HTMLAnchorElement>('.dish-photo')
     const name = row.querySelector('h3')!.textContent!
     dialog.querySelector('h2')!.textContent = name
-    dialog.querySelector('.eyebrow')!.textContent = row
-      .closest('section')!
-      .querySelector('h2')!.textContent
+    dialog.querySelector('.eyebrow')!.textContent =
+      row.dataset.category || row.closest('section')!.querySelector('h2')!.textContent
     dialog.querySelector('.counter')!.textContent = current + 1 + ' / ' + gallery.length
     dialog.querySelector('.portion span')!.textContent = row.querySelector('.food span')!.textContent
     dialog.querySelector('.portion strong')!.textContent = row.querySelector('.amount')!.textContent
     dialog.querySelector('.details')!.textContent = row.querySelector('.food p')?.textContent || ''
-    picture.hidden = !link
+    zoom.hidden = picture.hidden = !link
     picture.replaceChildren()
     if (link) {
       // The preview stays visible until the full photo is ready, even on a slow connection.
@@ -35,7 +37,7 @@ export function dishViewer(toggle: (item: HTMLElement) => void) {
       preview.src = source.currentSrc || source.src
       preview.onerror = () => {
         if (preview.src !== source.src) preview.src = source.src
-        else if (picture.contains(preview)) picture.hidden = true
+        else if (picture.contains(preview)) zoom.hidden = picture.hidden = true
       }
       picture.append(preview)
       const photo = new Image()
@@ -45,8 +47,9 @@ export function dishViewer(toggle: (item: HTMLElement) => void) {
         .decode()
         .then(() => {
           if (!picture.contains(preview)) return
-          preview.replaceWith(photo)
-          picture.hidden = false
+          // Preserve the touch target if loading finishes mid-swipe.
+          preview.src = photo.src
+          zoom.hidden = picture.hidden = false
         })
         .catch(() => {})
     }
@@ -62,18 +65,55 @@ export function dishViewer(toggle: (item: HTMLElement) => void) {
         { duration: 180, easing: 'ease-out' },
       )
     }
-    arrows.hidden = gallery.length < 2
     syncHeart()
   }
   like.onclick = () => {
     toggle(gallery[current])
     syncHeart()
   }
-  arrows.querySelectorAll('button').forEach((btn, i) => (btn.onclick = () => show(i ? 1 : -1)))
+  function resizePhoto(enlarged: boolean) {
+    viewport.classList.toggle('enlarged', enlarged)
+    scale.textContent = enlarged ? 'Вписать' : 'Увеличить'
+    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2
+    viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2
+  }
+  zoom.onclick = () => {
+    const source = picture.querySelector('img')
+    if (!source) return
+    const photo = new Image()
+    photo.alt = source.alt
+    photo.onerror = () => {
+      photo.onerror = null
+      photo.src = source.src
+    }
+    photo.src = gallery[current].querySelector<HTMLAnchorElement>('.dish-photo')!.href
+    viewport.replaceChildren(photo)
+    openSheet(full)
+    resizePhoto(true)
+  }
+  scale.onclick = () => resizePhoto(!viewport.classList.contains('enlarged'))
+
+  let startX: number | undefined
+  picture.onpointerdown = (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return
+    event.preventDefault()
+    startX = event.clientX
+    picture.setPointerCapture(event.pointerId)
+  }
+  picture.onpointerup = (event) => {
+    if (startX === undefined) return
+    const dx = event.clientX - startX
+    startX = undefined
+    if (Math.abs(dx) > 44) show(dx < 0 ? 1 : -1)
+    else zoom.click()
+  }
+  picture.onpointercancel = () => (startX = undefined)
   dialog.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowRight') show(1)
-    if (event.key === 'ArrowLeft') show(-1)
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+    event.preventDefault()
+    show(event.key === 'ArrowRight' ? 1 : -1)
   })
+  setupSheet(full)
   setupSheet(dialog, show)
   return (item: HTMLElement, rows: HTMLElement[], fromSaved = false) => {
     gallery = rows

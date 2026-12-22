@@ -5,8 +5,19 @@ import { money } from './site'
 const all = <T extends HTMLElement>(selector: string) =>
   Array.from(document.querySelectorAll<T>(selector))
 const filters = all<HTMLAnchorElement>('[data-filter]')
-const groups = all('.group')
+const groups = all('.group[id]')
 const items = all('li[data-key]')
+const recommended = document.querySelector<HTMLElement>('[data-recommended]')!
+// Move the actual cards, preserving their position, click handlers and saved state.
+const picks = items
+  .filter((item) => item.dataset.pick !== undefined)
+  .sort((a, b) => Number(a.dataset.pick) - Number(b.dataset.pick))
+  .map((item) => {
+    item.dataset.category = item.closest('section')!.querySelector('h2')!.textContent!
+    const marker = document.createComment('')
+    item.before(marker)
+    return { item, marker }
+  })
 const input = document.querySelector<HTMLInputElement>('.controls input')!
 const savedButton = document.querySelector<HTMLButtonElement>('.fav')!
 const empty = document.querySelector<HTMLElement>('.empty')!
@@ -39,7 +50,16 @@ const haystack = items.map((item) =>
 const matchesQuery = (text: string, tokens: string[]) => tokens.every((word) => text.includes(word))
 
 function render() {
-  const tokens = norm(input.value).split(/\s+/)
+  const term = norm(input.value)
+  const tokens = term.split(/\s+/)
+  const showPicks = section === 'all' && !term && picks.length > 0
+  if (recommended.hidden === showPicks) {
+    recommended.hidden = !showPicks
+    for (const { item, marker } of picks) {
+      if (showPicks) recommended.querySelector('ul')!.append(item)
+      else marker.after(item)
+    }
+  }
   const favorite = section === 'saved'
   let count = 0,
     total = 0
@@ -174,10 +194,7 @@ items.forEach((item) => {
     )
       return
     event.preventDefault()
-    view(
-      item,
-      items.filter((row) => !row.hidden),
-    )
+    view(item, all('.group li[data-key]:not([hidden])'))
   })
 })
 

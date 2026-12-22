@@ -4,6 +4,7 @@ import { chromium, webkit, firefox } from 'playwright'
 const base = (process.env.TEST_URL || 'http://localhost:4321').replace(/\/?$/, '/')
 const sizes = [
   [320, 568],
+  [375, 667],
   [768, 1024],
   [844, 390],
   [390, 844],
@@ -82,6 +83,12 @@ async function test(page, engine) {
 
   await page.goto(base + 'menu/')
   await find('html.enhanced').waitFor()
+  const ids = await rows.evaluateAll((list) => list.map((item) => item.dataset.key))
+  assert.equal(new Set(ids).size, ids.length)
+  assert.equal(ids.length, await find('li[data-key]').count())
+  const picks = find('[data-recommended] .dish-photo')
+  assert.equal(await picks.count(), 6)
+  assert.equal(await rows.first().locator('h3').innerText(), 'Круассан с миндальным кремом')
   for (const [width, height] of sizes) {
     await page.setViewportSize({ width, height })
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
@@ -103,9 +110,23 @@ async function test(page, engine) {
     await item.locator('.dish-photo').tap()
     await bottom(viewer)
     const photo = viewer.locator('.picture img')
+    // The viewer swaps the thumbnail src in place. Wait for the full dish, then decode it.
+    const expected = await item.locator('.dish-photo').evaluate((link) => link.href)
+    await page.waitForFunction((url) => {
+      const img = document.querySelector('#dish-viewer .picture img')
+      return img?.src === url && img.complete && img.naturalWidth > 0
+    }, expected)
     await photo.evaluate((img) => img.decode())
     const title = await item.locator('.food h3').textContent()
     assert.equal(await viewer.locator('h2').textContent(), title)
+    if (width <= 390) {
+      const closeButton = await viewer.locator('.dismiss').boundingBox()
+      assert.ok(closeButton.x + closeButton.width <= width)
+      const area = await photo.boundingBox()
+      const heading = await viewer.locator('h2').boundingBox()
+      assert.equal(area.width, width)
+      assert.ok(area.height > width * 0.9 && heading.y < area.y + area.height)
+    }
     if (width === 390 && engine === chromium) {
       const session = await page.context().newCDPSession(page)
       await swipe(session, photo, -120, 0)
@@ -129,10 +150,21 @@ async function test(page, engine) {
   await item.locator('.food h3').tap()
   await viewer.waitFor()
   const title = await viewer.locator('h2').textContent()
-  const arrows = viewer.locator('.arrows button')
-  await arrows.last().tap()
+  assert.equal(await viewer.locator('.arrows').count(), 0)
+  const zoom = find('#dish-zoom')
+  await viewer.locator('.zoom').tap()
+  await bottom(zoom)
+  await zoom.locator('img').evaluate((img) => img.decode())
+  assert.equal(await zoom.locator('img').getAttribute('alt'), title)
+  assert.ok(await zoom.locator('.zoom-window').evaluate((el) => el.scrollWidth > el.clientWidth))
+  await zoom.locator('.scale').tap()
+  assert.ok(await zoom.locator('.zoom-window').evaluate((el) => el.scrollWidth <= el.clientWidth))
+  await page.goBack()
+  await closed(zoom)
+  assert.equal(await viewer.locator('h2').textContent(), title)
+  await page.keyboard.press('ArrowRight')
   assert.notEqual(await viewer.locator('h2').textContent(), title)
-  await arrows.first().tap()
+  await page.keyboard.press('ArrowLeft')
   assert.equal(await viewer.locator('h2').textContent(), title)
   await viewer.locator('.like').tap()
   await page.goBack()
@@ -145,6 +177,8 @@ async function test(page, engine) {
   await closed(sections)
   await find('#coffee.group:visible').waitFor()
   assert.equal(await find('.group:visible').count(), 1)
+  assert.equal(await picks.count(), 0)
+  assert.equal(await find('#coffee [data-pick]:visible').count(), 1)
   const search = await open('search')
   const input = search.locator('form input[type=search]')
   await input.fill('миндальным')
@@ -189,10 +223,13 @@ async function test(page, engine) {
   await input.press('Enter')
   await find('.empty button').tap()
   const plain = find('.group li:not(:has(.dish-photo))').first()
+  assert.equal(await rows.count(), ids.length)
+  assert.equal(await picks.count(), 6)
   await plain.locator('h3').tap()
   await bottom(viewer)
   assert.equal(await viewer.locator('h2').textContent(), await plain.locator('h3').textContent())
   assert.equal(await viewer.locator('.picture img').count(), 0)
+  assert.equal(await viewer.locator('.zoom').isVisible(), false)
   await close(viewer)
 }
 

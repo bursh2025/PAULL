@@ -10,6 +10,35 @@ import '../../catalog.css'
 import '../../menu-panels.css'
 import photos from '../../dish-photos.json'
 const files = new Map(Object.entries(photos).map(([name, photo]) => [name, photo.file]))
+// Editorial picks, independent of sales and guest ratings.
+const picks = [
+  'Круассан с миндальным кремом',
+  'Наполеон',
+  'Круассан с лососем',
+  'Лимонная тарталетка с меренгой',
+  'Крок-мадам',
+  'Капучино',
+]
+const featured = [
+  'Эспрессо',
+  ...picks,
+  'Паштел-де-ната',
+  'Круассан с шоколадным кремом',
+  'Сырники с ванильным соусом и ягодами',
+  'Круассан с лососем и яйцом пашот',
+  'Эклер «Фисташка и малина»',
+  'Брускетта с креветкой',
+  'Клаб-сэндвич с курицей и беконом',
+  'Салат с цитрусами и креветками',
+  'Салат с уткой и персиком',
+  'Стейк из лосося',
+  'Филе дорадо с припущенными овощами',
+]
+function rank(name: string) {
+  if (!files.has(name)) return featured.length + 1
+  const i = featured.indexOf(name)
+  return i === -1 ? featured.length : i
+}
 ---
 
 <Layout
@@ -94,6 +123,10 @@ const files = new Map(Object.entries(photos).map(([name, photo]) => [name, photo
           <p></p>
           <button class="button dark">Показать всё меню</button>
         </div>
+        <section class="group" data-recommended hidden>
+          <h2>Что попробовать</h2>
+          <ul></ul>
+        </section>
         {groups.map((g) => (
           <section class="group" id={g.id}>
             <h2>{g.title}</h2>
@@ -107,9 +140,13 @@ const files = new Map(Object.entries(photos).map(([name, photo]) => [name, photo
             )}
             <ul>
               {[...g.items]
-                .sort(([a], [b]) => Number(files.has(b)) - Number(files.has(a)))
+                .sort(([a], [b]) => rank(a) - rank(b))
                 .map(([name, size, price, details]) => (
-                  <li data-price={price} data-key={g.id + ':' + name + ':' + size}>
+                  <li
+                    data-pick={picks.includes(name) ? picks.indexOf(name) : undefined}
+                    data-price={price}
+                    data-key={g.id + ':' + name + ':' + size}
+                  >
                     {files.has(name) && (
                       <a
                         class="dish-photo"
