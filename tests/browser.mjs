@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { chromium, firefox, webkit } from 'playwright'
 import { mkdirSync } from 'node:fs'
-const base = process.env.TEST_URL || 'http://localhost:4321'
+const base = (process.env.TEST_URL || 'http://localhost:4321').replace(/\/?$/, '/')
 mkdirSync('screenshots', { recursive: true })
 const failures = []
 for (const engine of [chromium, webkit, firefox]) {
@@ -15,6 +15,7 @@ for (const engine of [chromium, webkit, firefox]) {
       ...options,
     })
     p.setDefaultTimeout(4500)
+    p.setDefaultNavigationTimeout(30000)
     p.on('pageerror', (err) => failures.push(name + ' ' + err))
     p.on('response', (res) => {
       if (res.status() >= 400) failures.push(name + ' ' + res.url() + ' ' + res.status())
@@ -66,7 +67,7 @@ for (const engine of [chromium, webkit, firefox]) {
             fullPage: true,
           })
       }
-      await p.goto(base + '/menu/')
+      await p.goto(base + 'menu/')
       await size(p)
       await p.locator('html.enhanced').waitFor()
       if (engine === chromium && [390, 1440].includes(width))

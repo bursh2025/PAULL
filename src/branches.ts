@@ -6,7 +6,7 @@ const picker = document.querySelector<HTMLDialogElement>('#picker')!
 const key = 'paul-minsk:branch'
 const day = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Europe/Minsk' })
 let selected = defaultBranch
-const options = all<HTMLButtonElement>('[data-branch]')
+const options = all('[data-branch]')
 const photo = document.querySelector<HTMLImageElement>('[data-branch-photo]')
 const announcement = document.getElementById('branch-announcement')!
 
@@ -87,8 +87,19 @@ function restore() {
   const b = branches.find((item) => item.id === id) || defaultBranch
   if (b !== selected || !options[0].hasAttribute('aria-pressed')) render(b)
 }
-options.forEach((btn) =>
-  btn.addEventListener('click', () => {
+options.forEach((btn) => {
+  // Without JS, pins are ordinary links to the corresponding contact entry.
+  if (btn.matches('a')) {
+    btn.setAttribute('role', 'button')
+    btn.addEventListener('keydown', (event) => {
+      if (event.key === ' ') {
+        event.preventDefault()
+        btn.click()
+      }
+    })
+  }
+  btn.addEventListener('click', (event) => {
+    event.preventDefault()
     const b = branches.find((item) => item.id === btn.dataset.branch)!
     render(b)
     try {
@@ -98,8 +109,8 @@ options.forEach((btn) =>
     }
     picker.close()
     announcement.textContent = 'Выбрана пекарня PAUL · ' + b.label
-  }),
-)
+  })
+})
 all('[data-picker]').forEach((el) => {
   el.setAttribute('aria-haspopup', 'dialog')
   el.setAttribute('aria-controls', picker.id)
@@ -110,6 +121,7 @@ all('[data-picker]').forEach((el) => {
   })
 })
 picker.querySelector('button')!.onclick = () => picker.close()
+picker.querySelector('.on-map')!.addEventListener('click', () => picker.close())
 picker.addEventListener('click', (e) => {
   if (e.target !== picker) return
   const { left, right, top, bottom } = picker.getBoundingClientRect()

@@ -1,0 +1,359 @@
+---
+import { branches } from '../site'
+import { sitePath } from '../paths'
+
+// Geographic extent of city.webp, north up. All bakery pins use the same coordinates as directions.
+const bounds = { west: 27.49, east: 27.682, south: 53.858, north: 53.971 }
+const position = (lon: number, lat: number) =>
+  `left:${(100 * (lon - bounds.west)) / (bounds.east - bounds.west)}%;top:${(100 * (bounds.north - lat)) / (bounds.north - bounds.south)}%`
+---
+
+<figure class="city">
+  <div
+    class="viewport"
+    tabindex="0"
+    role="group"
+    aria-label="Карта пекарен PAUL в Минске"
+    aria-describedby="map-keys"
+  >
+    <div class="plane">
+      <img
+        src={sitePath('/images/minsk/city-1000.webp')}
+        srcset={
+          sitePath('/images/minsk/city-1000.webp') +
+          ' 1000w, ' +
+          sitePath('/images/minsk/city.webp') +
+          ' 2200w'
+        }
+        sizes="(max-width:760px) 90vw, min(52vw, 980px)"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        width="2200"
+        height="2200"
+        draggable="false"
+      />
+      <span class="city-title" style={position(27.545, 53.885)} aria-hidden="true">
+        Минск
+      </span>
+      <span class="road" style={position(27.613, 53.9286)} aria-hidden="true">
+        пр-т Независимости
+      </span>
+      <span class="river" style={position(27.54, 53.922)} aria-hidden="true">
+        Свислочь
+      </span>
+      {branches.map((b) => (
+        <a
+          class={'marker ' + b.id}
+          href={'#' + b.id}
+          style={position(b.lon, b.lat)}
+          data-branch={b.id}
+          aria-label={'PAUL · ' + b.label}
+        >
+          <span class="pin" aria-hidden="true">
+            <svg viewBox="0 0 32 40" width="32" height="40" fill="none">
+              <path
+                d="M16 39C13 34 1 24 1 16a15 15 0 1 1 30 0c0 8-12 18-15 23Z"
+                fill="var(--pin)"
+                stroke="var(--edge)"
+                stroke-width="1.5"
+              />
+              <g fill="currentColor">
+                <path d="M16 5q-4 5 0 8 4-3 0-8Zm-7 5q0 6 6 6 0-5-6-6Zm14 0q0 6-6 6 0-5 6-6ZM9 16q0 6 6 6 0-5-6-6Zm14 0q0 6-6 6 0-5 6-6Z" />
+                <rect x="15.3" y="19" width="1.4" height="7" rx=".7" />
+              </g>
+            </svg>
+          </span>
+          <span class="sign">{b.label}</span>
+        </a>
+      ))}
+    </div>
+    <div class="north" aria-hidden="true">
+      С<i></i>
+    </div>
+    <div class="controls" role="group" aria-label="Масштаб карты">
+      <button type="button" data-zoom="out" aria-label="Отдалить карту" disabled>
+        −
+      </button>
+      <button type="button" data-zoom="in" aria-label="Приблизить карту">
+        +
+      </button>
+    </div>
+  </div>
+  <figcaption>
+    <span id="map-keys" class="sr">
+      Выберите пекарню. Плюс и минус меняют масштаб. После увеличения перемещайтесь стрелками. Home
+      возвращает обзор.
+    </span>
+    <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/" target="_blank" rel="noreferrer">
+      © Copernicus Sentinel 2026
+    </a>
+    <span>
+      <a href="https://openfreemap.org/" target="_blank" rel="noreferrer">
+        OpenFreeMap
+      </a>{' '}
+      ·{' '}
+      <a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer">
+        © OpenMapTiles
+      </a>{' '}
+      ·{' '}
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+        © OpenStreetMap
+      </a>
+    </span>
+  </figcaption>
+</figure>
+<script src="../city.ts"></script>
+<style>
+  .city {
+    margin: 0;
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .viewport {
+    position: relative;
+    overflow: clip;
+    isolation: isolate;
+    aspect-ratio: 1.46;
+    background: #37352a;
+    color: var(--paper);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y pinch-zoom;
+  }
+  .viewport:focus-visible {
+    outline-offset: -3px;
+  }
+  .plane {
+    position: absolute;
+    width: 100%;
+    aspect-ratio: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .plane img {
+    width: 100%;
+    height: 100%;
+    filter: saturate(0.82) brightness(0.84);
+    pointer-events: none;
+    background: #393a30;
+  }
+  .viewport[data-zoomed] {
+    touch-action: none;
+    cursor: grab;
+  }
+  .viewport[data-zoomed]:active {
+    cursor: grabbing;
+  }
+  .north,
+  .city-title,
+  .road,
+  .river {
+    position: absolute;
+    text-shadow:
+      0 1px 3px #20130e,
+      0 0 5px #171209,
+      0 0 9px #1a1610;
+    pointer-events: none;
+    font-weight: 700;
+  }
+  .city-title,
+  .road,
+  .river {
+    white-space: nowrap;
+    translate: -50% -50%;
+    -webkit-text-stroke: 2.4px #27201492;
+    paint-order: stroke fill;
+  }
+  .city-title {
+    font-size: clamp(16px, 3.8cqw, 26px);
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+  }
+  .road {
+    rotate: -31deg;
+    font-size: clamp(11px, 1.8cqw, 17px);
+  }
+  .river {
+    rotate: 34deg;
+    color: #d5eff6;
+    font: italic 600 clamp(14px, 2.4cqw, 19px)/1 var(--serif);
+  }
+  .north {
+    top: 15px;
+    left: 17px;
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .north i {
+    width: 12px;
+    height: 23px;
+    background: linear-gradient(to right, #fff0cf 50%, #bca98b 50%);
+    clip-path: polygon(50% 0, 100% 100%, 50% 76%, 0 100%);
+  }
+  .marker {
+    --edge: #fff3da;
+    --pin: #381e12;
+    position: absolute;
+    transform: translate(-22px, -42px);
+    height: 44px;
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    color: #ffdf9a;
+    white-space: nowrap;
+    filter: drop-shadow(0 1.5px 3px #150801a0);
+  }
+  .pin {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    z-index: 1;
+  }
+  .sign {
+    background: #27170bec;
+    color: var(--paper);
+    border: 1px solid #fff3da87;
+    border-radius: 3px;
+    padding: 5px 9px 5px 15px;
+    line-height: 1.2;
+    margin: -6px 0 0 -12px;
+    font-size: clamp(11px, 1.86cqw, 16px);
+  }
+  .marker.dana {
+    flex-direction: row-reverse;
+    transform: translate(calc(22px - 100%), -42px);
+  }
+  .dana .sign {
+    margin: -6px -12px 0 0;
+    padding: 5px 15px 5px 9px;
+  }
+  .marx {
+    transform: translate(-22px, -2px);
+  }
+  .marx svg {
+    transform: rotate(180deg);
+  }
+  .marx svg g {
+    transform: rotate(180deg);
+    transform-origin: 16px 16px;
+  }
+  .marx .sign {
+    margin-top: 6px;
+  }
+  .marker:is(:hover, :focus-visible, [aria-pressed='true']) {
+    --pin: #9f2d1f;
+    color: var(--ivory);
+    z-index: 1;
+  }
+  .marker:is(:hover, :focus-visible, [aria-pressed='true']) .sign {
+    color: var(--wine);
+    background: var(--ivory);
+    border-color: var(--ivory);
+  }
+  .marker:focus-visible {
+    outline: 2px solid #ffdc92;
+    outline-offset: 0;
+    z-index: 2;
+  }
+  .controls {
+    display: none;
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: #20140bf5;
+    border: 1px solid #eed9ac82;
+    z-index: 3;
+  }
+  :global(.has-branches) .controls {
+    display: flex;
+  }
+  .controls button {
+    width: 44px;
+    height: 44px;
+    font-size: 23px;
+    line-height: 1;
+  }
+  .controls button + button {
+    border-left: 1px solid #eed9ac82;
+  }
+  .controls button:disabled {
+    opacity: 0.48;
+    cursor: default;
+  }
+  .controls button:focus-visible {
+    outline-offset: -4px;
+  }
+  .controls button:not(:disabled):hover {
+    background: #593f2b;
+  }
+  figcaption {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 6px;
+    color: #695644;
+    font-size: clamp(10px, 1.65cqw, 12px);
+    letter-spacing: 0;
+  }
+  figcaption a:hover {
+    text-decoration: underline;
+  }
+  .viewport[data-zoomed] .city-title {
+    display: none;
+  }
+  @container (max-width: 635px) {
+    .viewport {
+      aspect-ratio: 1.18;
+    }
+    .river,
+    .road {
+      display: none;
+    }
+    .city-title {
+      translate: -50% 50%;
+    }
+    .sign {
+      padding: 4px 7px 4px 13px;
+    }
+    .pin svg {
+      width: 27px;
+      height: 34px;
+    }
+    .marker:not(.marx) {
+      translate: 0 3px;
+    }
+    .marx {
+      translate: 0 -3px;
+    }
+  }
+  @container (max-width: 410px) {
+    .viewport {
+      aspect-ratio: 1;
+    }
+    .north {
+      top: 10px;
+      left: 12px;
+    }
+    .controls {
+      right: 8px;
+      bottom: 8px;
+    }
+    .city-title {
+      translate: -50% 60%;
+    }
+    .marker.avenue .sign {
+      margin-top: -13px;
+    }
+  }
+  @container (max-width: 350px) {
+    .dana .sign {
+      margin-top: -24px;
+      padding: 4px 13px 4px 7px;
+    }
+  }
+</style>

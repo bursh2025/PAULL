@@ -1,5 +1,6 @@
 ---
 import { branches } from '../site'
+import { sitePath } from '../paths'
 import Icon from './Icon.astro'
 ---
 
@@ -27,6 +28,10 @@ import Icon from './Icon.astro'
       </i>
     </button>
   ))}
+  <a class="on-map" href={sitePath('/#visit')}>
+    <Icon name="pin" />
+    Все пекарни на карте
+  </a>
 </dialog>
 <span class="sr" id="branch-announcement" role="status"></span>
 <script src="../branches.ts"></script>
@@ -79,6 +84,20 @@ import Icon from './Icon.astro'
   }
   .picker-head button:hover {
     border-color: currentColor;
+  }
+  .on-map {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    color: var(--wine);
+    border-top: 1px solid var(--line);
+    min-height: 54px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .on-map:hover {
+    text-decoration: underline;
   }
   .place {
     display: grid;

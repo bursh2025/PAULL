@@ -2,6 +2,14 @@
 
 Сверка 20 декабря 2026 года. Демонстрационная версия проекта.
 
+## Карта города · 22 декабря 2026 года
+
+Метки и ссылки на маршрут берут широту и долготу из одной записи в `src/site.ts`. Координаты указывают на пекарню или её здание. У ТЦ «Замок» и Dana Mall конкретный вход уточняйте на месте. Географический охват локальной карты по долготе от 27.490 до 27.682, по широте от 53.858 до 53.971. Север вверху. Координаты в WGS 84 линейно переводятся в доли ширины и высоты, без внешнего картографического скрипта.
+
+Основа — [Sentinel-2C 35UNV от 31.07.2026](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_35UNV_20260731_0_L2A). [Sentinel-2 Cloud-Optimized GeoTIFFs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) accessed on 2026-12-22. Фрагмент TCI L2A с разрешением 10 м перепроецирован из UTM 35N, скорректированы цвет и резкость. © European Union. Contains modified Copernicus Sentinel data 2026.
+
+Дороги, вода, леса и железная дорога отрисованы по [OpenFreeMap](https://openfreemap.org/), [© OpenMapTiles](https://www.openmaptiles.org/), [© OpenStreetMap contributors, ODbL 1.0](https://www.openstreetmap.org/copyright). Набор OpenFreeMap от 20.12.2026, масштаб 12, x 2360–2362, y 1315–1317. Карта хранится в `public/images/minsk/city-1000.webp` и `city.webp`. Детальная версия доступна при увеличении. При изменении охвата обе версии должны совпадать по границам с `CityMap.astro`.
+
 ## Пять пекарен
 
 Список филиалов проверен по [PAUL Belarus](https://paulbelarus.taplink.ws/), [Relax.by](https://paul-7.relax.by/contacts/minsk/) и [подборке CityDog](https://citydog.io/post/gde-hleb/). Адреса, телефоны, координаты и расписания сверены с карточками заведений. Пять ссылок на пеший маршрут открылись с правильными адресами. Номера проверены без звонка.

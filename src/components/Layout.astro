@@ -76,7 +76,12 @@ const schema = {
           <a class="insta" aria-label="Instagram PAUL" href={c.instagram} target="_blank" rel="noopener">
             <Icon name="insta" />
           </a>
-          <a class="find" href={sitePath('/#visit')} data-picker aria-label="Выбрать пекарню">
+          <a
+            class="find"
+            href={sitePath('/#visit')}
+            data-picker={home ? undefined : ''}
+            aria-label={home ? 'Пекарни на карте Минска' : 'Выбрать пекарню'}
+          >
             <Icon name="pin" />
           </a>
           <details class="mobile">

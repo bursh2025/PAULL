@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { chromium, webkit, firefox } from 'playwright'
-const base = process.env.TEST_URL || 'http://localhost:4321'
+const base = (process.env.TEST_URL || 'http://localhost:4321').replace(/\/?$/, '/')
 for (const engine of [chromium, webkit, firefox]) {
   const b = await engine.launch()
   const failures = []
@@ -63,6 +63,18 @@ for (const engine of [chromium, webkit, firefox]) {
             errors.push('cover visibility')
           if (!new URL(link.href).searchParams.get('q').startsWith(image.alt)) errors.push('wrong link')
           if (Number(document.querySelector('.counter b').textContent) !== i + 1) errors.push('counter')
+          if (innerWidth <= 760) {
+            if (rect('.counter').width || rect('.hero .tagline').width) errors.push('mobile clutter')
+            if (rect('.scene').height < Math.min(innerWidth * 0.85, innerHeight * 0.42))
+              errors.push('small dish')
+            if (
+              document.querySelector('.cover:not(.current)') &&
+              [...document.querySelectorAll('.cover:not(.current)')].some(
+                (el) => getComputedStyle(el).opacity !== '0',
+              )
+            )
+              errors.push('mobile neighbours')
+          }
           if (Math.abs(rect('.hero').height - initial) > 1) errors.push('layout shift: ' + image.alt)
           const button = rect('.hero .button'),
             address = rect('.quick')

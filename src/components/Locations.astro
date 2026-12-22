@@ -1,6 +1,7 @@
 ---
 import { branches, defaultBranch as b } from '../site'
 import Icon from './Icon.astro'
+import CityMap from './CityMap.astro'
 ---
 
 <section id="visit" class="visit" aria-labelledby="visit-title">
@@ -14,24 +15,19 @@ import Icon from './Icon.astro'
         {String(branches.length).padStart(2, '0')}
       </small>
     </div>
-    <div class="switch" aria-label="Выбор пекарни" role="group">
-      {branches.map((place) => (
-        <button data-branch={place.id}>{place.label}</button>
-      ))}
-    </div>
     <div class="location">
+      <CityMap />
       <img
         data-branch-photo
         src={b.photo + '-1080.webp'}
         srcset={b.photo + '-600.webp 600w, ' + b.photo + '-1080.webp 1080w'}
-        sizes="(max-width:760px) 90vw, (max-width:1860px) 44vw, 820px"
+        sizes="(max-width:760px) 100px, (max-width:1860px) 34vw, 620px"
         width="1080"
         height="810"
         alt={b.alt}
         loading="lazy"
       />
       <div class="when">
-        <div class="eyebrow">Ваша пекарня</div>
         <h3>
           <button data-picker>
             <span class="sr">Сменить пекарню. Текущий адрес — </span>
@@ -116,8 +112,8 @@ import Icon from './Icon.astro'
     color: var(--wine);
     font-weight: 500;
   }
-  .switch,
-  .location,
+  .location > img,
+  .when,
   small,
   :global(.has-branches) #addresses {
     display: none;
@@ -130,45 +126,29 @@ import Icon from './Icon.astro'
     color: #594338;
     white-space: nowrap;
   }
-  :global(.has-branches) .switch {
-    display: flex;
-    border-bottom: 1px solid var(--line);
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: clamp(32px, 3vw, 52px);
-  }
-  .switch button {
-    min-height: 48px;
-    color: #664f3f;
-    font-size: clamp(13px, 1.15vw, 19px);
-    font-weight: 650;
-    border-bottom: 2px solid transparent;
-    padding-bottom: 12px;
-    transition:
-      color 0.2s,
-      border-color 0.2s;
-  }
-  .switch button:hover,
-  .switch button[aria-pressed='true'] {
-    color: var(--wine);
-    border-color: currentColor;
-  }
   :global(.has-branches) .location {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-    gap: 6vw;
+    grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
+    gap: 0 clamp(24px, 4vw, 74px);
+    grid-template-rows: 1fr auto;
+    align-items: start;
   }
-  img {
-    height: clamp(330px, 31vw, 540px);
-    object-position: center 60%;
+  .location > :global(.city) {
+    grid-row: 1/3;
+  }
+  :global(.has-branches) .location > img {
+    display: block;
+    height: 100%;
+    max-height: clamp(150px, 16vw, 290px);
+    min-height: 115px;
+    object-position: center 55%;
     background: #e5d6c1;
   }
-  .when {
-    max-width: 580px;
+  :global(.has-branches) .when {
+    display: block;
   }
   h3 {
-    font-size: clamp(27px, 3.2vw, 56px);
+    font-size: clamp(25px, 2.85vw, 51px);
     font-weight: 600;
     overflow-wrap: anywhere;
   }
@@ -243,9 +223,9 @@ import Icon from './Icon.astro'
     color: #624e3f;
   }
   @media (max-width: 970px) {
-    :global(.has-branches) .switch,
-    .eyebrow {
-      display: none;
+    :global(.has-branches) .location {
+      grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr);
+      align-items: center;
     }
     h3 button {
       margin-top: 0;
@@ -275,32 +255,51 @@ import Icon from './Icon.astro'
       font-size: clamp(32px, 11vw, 57px);
     }
     :global(.has-branches) .location {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
+      grid-template-columns: minmax(0, 1fr) clamp(67px, 20vw, 105px);
+      grid-template-rows: auto auto;
+      gap: 0 12px;
+      align-items: center;
     }
-    img {
-      aspect-ratio: 1.31;
+    .location > :global(.city) {
+      grid-area: 1/1/2/-1;
+      margin-bottom: 16px;
+    }
+    :global(.has-branches) .location > img {
+      grid-area: 2/2/4/3;
+      width: 100%;
+      min-height: 0;
+      aspect-ratio: 1;
       height: auto;
-      max-height: 400px;
+      max-height: 110px;
     }
-    .when {
-      max-width: none;
+    :global(.has-branches) .when {
+      display: contents;
     }
     h3 {
-      font-size: clamp(23px, 7.45vw, 42px);
+      grid-area: 2/1/3/2;
+    }
+    .address {
+      grid-area: 3/1/4/2;
+    }
+    [data-hours],
+    .actions {
+      grid-column: 1/-1;
+    }
+    h3 {
+      font-size: clamp(20px, 5.85vw, 36px);
       font-weight: 650;
     }
     .address {
       font-size: 13px;
-      padding: 0 0 14px;
+      padding: 0 0 5px;
     }
     [data-hours] {
-      margin-top: 0;
-      padding-top: 18px;
+      margin-top: 14px;
+      padding-top: 14px;
       font-size: 14px;
     }
     .actions {
-      margin-top: 23px;
+      margin-top: 16px;
     }
   }
   @media (max-width: 359px) {

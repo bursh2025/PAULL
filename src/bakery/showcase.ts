@@ -11,7 +11,7 @@ let current = 0
 
 // A short spray of crust. Each fragment follows its own arc and stops after landing.
 function scatter(direction: number) {
-  if (!motion.matches || !Element.prototype.animate) return
+  if (!motion.matches || !Element.prototype.animate || matchMedia('(max-width: 760px)').matches) return
   const width = scene.clientWidth
   const duration = direction ? 850 : 1100
   scene.querySelectorAll('.flake').forEach((el) => el.remove())
